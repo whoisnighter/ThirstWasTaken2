@@ -2,7 +2,11 @@
 
 All notable changes to ThirstWasTaken2 are documented in this file.
 
-## [Unreleased]
+## [1.13.0] - 2026-12-22
+
+Vampires no longer need water, a Traveler's Backpack remembers how clean the water in its tanks is, and
+two more Kaleidoscope addons restore thirst. Any item can now be set up to give effects, too. A handful
+of other mods that broke or crashed work again.
 
 ### Added
 
@@ -17,7 +21,6 @@ All notable changes to ThirstWasTaken2 are documented in this file.
   soft drinks restore thirst, spirits restore none.
 - Kaleidoscope: Dimensions wine, on NeoForge 1.21.1 and Forge 1.20.1: its wines, meads, sodas and juice
   buckets restore thirst, spirits restore none.
-
 - Any item can give effects when it's eaten or drunk, such as Upset Stomach from a bad brew or Parched
   from strong liquor. The list is empty by default and is filled in on the new Effects tab of the Item
   Values settings page.
