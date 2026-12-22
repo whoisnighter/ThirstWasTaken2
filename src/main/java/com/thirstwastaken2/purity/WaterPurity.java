@@ -545,12 +545,14 @@ public final class WaterPurity {
                     : NOT_A_CONTAINER;
         }
         // Bountiful Fares' ceramic cup is a glass bottle: the water cup is a serving of plain water, drunk
-        // like a water bottle, and the empty cup, registered as jar, draws one from a full cauldron.
+        // like a water bottle, and the empty cup draws one from a full cauldron. The empty cup is registered
+        // as cup from 3.1.0 and as jar before.
         if (namespace.equals("bountifulfares")) {
             if (path.equals("water_cup")) {
-                return new ItemInfo(true, true, PURITY_FROM_CONFIG, false, vessel(namespace, "jar", 1));
+                Vessel cup = vessel(namespace, "cup", 1);
+                return new ItemInfo(true, true, PURITY_FROM_CONFIG, false, cup != null ? cup : vessel(namespace, "jar", 1));
             }
-            return path.equals("jar")
+            return path.equals("cup") || path.equals("jar")
                     ? new ItemInfo(false, false, PURITY_FROM_CONFIG, true, vessel(namespace, "water_cup", 1))
                     : NOT_A_CONTAINER;
         }

@@ -8,7 +8,7 @@ vat and Fruits Delight's juice do. The plan and its decisions are in
 [docs/dev/integration/cooking/YOUKAIS-FEASTS-INTEGRATION.md](../../../docs/dev/integration/cooking/YOUKAIS-FEASTS-INTEGRATION.md).
 
 **Built on `1.21.1-neoforge` and `1.20.1-forge`**, the mod's two builds for a version this mod supports
-(1.1.2 and 0.5.2). What it does:
+(1.1.3 and 0.5.2). What it does:
 
 - **a sea water bucket or bottle goes into no Kettle and no Fermentation Tank** by hand: the use is
   refused and the container stays full;

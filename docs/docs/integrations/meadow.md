@@ -5,7 +5,7 @@ as everything else, and its wooden milk buckets restore thirst.
 
 ::: warning Supported versions
 Fabric and NeoForge, Minecraft 1.21.1, with ![](https://cdn.modrinth.com/data/ra7o6Sl7/d7e6f6bcaa82b9af4a670e6dd6cb980c970aa0f2_96.webp){.mod-icon} [Let's Do: Meadow](https://modrinth.com/mod/lets-do-meadow)
-1.4.10, which needs Architectury API. Its 1.20.1 version is no longer updated and is not supported.
+1.4.13, which needs Architectury API and Foundation. Its 1.20.1 version is no longer updated and is not supported.
 :::
 
 ## Wooden bucket

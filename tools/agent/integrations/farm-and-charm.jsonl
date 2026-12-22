@@ -154,6 +154,15 @@
 {"id": "trough_draw_use", "command": "client.hold", "args": {"keys": ["use"], "ticks": 3}}
 {"id": "trough_draw_used", "command": "wait", "args": {"ticks": 10}}
 {"id": "trough_draw_bucket", "command": "server.command", "args": {"command": "execute if items entity @p weapon.mainhand minecraft:water_bucket[thirstwastaken2:water_purity=1]"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Test passed"}]}
+// A stack of buckets: from Farm & Charm 1.1.30 the drawn one goes straight to the inventory.
+{"id": "trough_stack_fill", "command": "server.command", "args": {"command": "setblock 0 200 2 farm_and_charm:water_trough[facing=east,level=3]"}}
+{"id": "trough_stack_clear", "command": "server.command", "args": {"command": "clear @p"}}
+{"id": "trough_stack_give", "command": "server.command", "args": {"command": "item replace entity @p weapon.mainhand with minecraft:bucket 4"}}
+{"id": "trough_stack_settle", "command": "wait", "args": {"ticks": 10}}
+{"id": "trough_stack_use", "command": "client.hold", "args": {"keys": ["use"], "ticks": 3}}
+{"id": "trough_stack_used", "command": "wait", "args": {"ticks": 10}}
+{"id": "trough_stack_left", "command": "server.command", "args": {"command": "execute if items entity @p weapon.mainhand minecraft:bucket"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Test passed"}]}
+{"id": "trough_stack_bucket", "command": "server.command", "args": {"command": "execute if items entity @p container.* minecraft:water_bucket[thirstwastaken2:water_purity=1]"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Test passed"}]}
 {"id": "troughGone", "command": "server.command", "args": {"command": "setblock 0 200 2 minecraft:air"}}
 
 // Candlelight's cobblestone kitchen sink, Foundation's sink block: lower half on 0 200 2, which holds

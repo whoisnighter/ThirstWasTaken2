@@ -234,6 +234,8 @@ MODRINTH_DEPS = [
     # all of them require, runClient only.
     ModrinthDep("farm_and_charm", "lets-do-farm-charm", by_id=True),
     ModrinthDep("candlelight", "lets-do-candlelight-farmcharm-compat", by_id=True),
+    # The library those two, Beachparty and Meadow require, and whose kitchen sink is mixed into.
+    ModrinthDep("foundation", "lets-do-foundation", by_id=True, **NO_PAGE),
     ModrinthDep("herbalbrews", "lets-do-herbalbrews", by_id=True),
     ModrinthDep("beachparty", "lets-do-beachparty", by_id=True),
     ModrinthDep("meadow", "lets-do-meadow", by_id=True),
