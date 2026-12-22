@@ -41,7 +41,13 @@ public final class WaterSickness {
         Map<String, List<SicknessEffect>> grades = config.sicknessEffects.get(SicknessEffect.key(difficulty));
         if (grades == null || purity < 0 || purity >= SicknessEffect.GRADES.length) return;
         List<SicknessEffect> lines = grades.get(SicknessEffect.GRADES[purity]);
-        if (lines == null || lines.isEmpty()) return;
+        if (lines != null) rollLines(player, lines, roll);
+    }
+
+    /** Rolls {@code lines} for {@code player}, as {@link #drink} describes. {@link ItemEffects} rolls its own here. */
+    static void rollLines(Player player, List<SicknessEffect> lines, FloatSupplier roll) {
+        if (lines.isEmpty()) return;
+        boolean extend = ThirstConfig.get().extendSicknessEffects;
         // One roll per line or per group, in the order each first comes up. A drink has a handful of
         // lines, so the earlier ones are searched for a group rather than kept in a map.
         float[] rolls = new float[lines.size()];
@@ -51,7 +57,7 @@ public final class WaterSickness {
             if (rolls[index] * 100.0F >= line.chance) continue;
             Holder<MobEffect> effect = line.holder();
             if (effect == null) continue;
-            give(player, effect, line.seconds * TICKS_PER_SECOND, line.level - 1, config.extendSicknessEffects);
+            give(player, effect, line.seconds * TICKS_PER_SECOND, line.level - 1, extend);
         }
     }
 

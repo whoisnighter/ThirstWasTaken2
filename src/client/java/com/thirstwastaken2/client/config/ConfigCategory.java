@@ -21,7 +21,7 @@ import java.util.function.Function;
  * setting. Every scalar in {@link ThirstConfig} belongs to exactly one page. A page that covers several
  * topics is split into {@link ConfigSection} tabs, one per topic; a new setting goes in the tab of its
  * topic, and length alone is never a reason to split or merge one. The per-item values are
- * edited item by item on Item Values ({@link ItemValueRows}); the keyword patterns stay in the file,
+ * edited item by item on Item Values ({@link ItemValueRows}, {@link ItemEffectRows}); the keyword patterns stay in the file,
  * which Item Values opens. Reset puts back exactly the page's entries, so the item values are never
  * reset from the footer, only one row at a time.
  */
@@ -130,6 +130,7 @@ enum ConfigCategory {
     // The item list is long by nature, so it gets a tab of its own and the switches stay one click away.
     ITEMS("items", Identifier.withDefaultNamespace("textures/item/honey_bottle.png"),
             new ConfigSection("items.list", List.of(), ItemValueRows::addPage),
+            new ConfigSection("items.effects", List.of(), ItemEffectRows::addPage),
             new ConfigSection("items.matching", List.of(
                     ConfigEntry.toggle("enable_drink_tag_matching",
                             config -> config.enableDrinkTagMatching, (config, value) -> config.enableDrinkTagMatching = value),

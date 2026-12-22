@@ -11,8 +11,8 @@
 // The sidebar is anchored to the top-left corner, so its tabs are clicked from the corner: tab i spans
 // y = 38 + 24 i to 60 + 24 i, x = 4 to 92 at least. The list is at most 360 wide and, on a GUI 483 px
 // or wider, its right edge sits 224 px right of the centre, under a 32 px header. Under the page
-// heading (30) sits the strip of tabs (18); Item Values has two, Item List and Matching, each half
-// the list. The Open button is the last 80 px of the row after Matching's two settings (22 each, 2
+// heading (30) sits the strip of tabs (18); Item Values has three, Item List, Effects and
+// Matching, each about a third of the list. The Open button is the last 80 px of the row after Matching's two settings (22 each, 2
 // between rows), so its middle is 40 + 32 + 20 + 48 + 11 = 151 down. The footer's
 // Cancel and Done are right-aligned, so their offset from the centre follows the window: the numbers
 // below are for a 512 px wide GUI, a maximised 2048 px window at scale 4, which `window` reports.
@@ -42,8 +42,11 @@
 {"id": "onItems", "command": "client.info", "expect": {"result.screen": "com.thirstwastaken2.client.config.ThirstConfigScreen"}}
 {"id": "itemsShot", "command": "client.capture", "args": {"name": "config-item-values"}}
 
-// Matching, the second tab: the right half of the strip.
-{"id": "matching", "command": "client.click", "args": {"x": 136, "y": 81, "button": 0, "from": "top"}, "expect": {"result.taken": true}}
+// Effects, the second tab, then Matching, the third.
+{"id": "effects", "command": "client.click", "args": {"x": 44, "y": 81, "button": 0, "from": "top"}, "expect": {"result.taken": true}}
+{"id": "effectsDrawn", "command": "wait", "args": {"ticks": 10}}
+{"id": "effectsShot", "command": "client.capture", "args": {"name": "config-item-effects"}}
+{"id": "matching", "command": "client.click", "args": {"x": 164, "y": 81, "button": 0, "from": "top"}, "expect": {"result.taken": true}}
 {"id": "matchingDrawn", "command": "wait", "args": {"ticks": 10}}
 {"id": "matchingShot", "command": "client.capture", "args": {"name": "config-item-matching"}}
 

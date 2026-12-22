@@ -238,6 +238,13 @@ public final class ThirstConfigScreen extends ScrollingScreen {
                 results.addAll(items);
                 count += itemCount;
             }
+            List<ConfigRow> effects = new ArrayList<>();
+            int effectCount = ItemEffectRows.addMatching(effects, query, this::refreshRows);
+            if (effectCount > 0) {
+                results.add(ConfigRow.subheading(Component.translatable("thirstwastaken2.config.item_effects")));
+                results.addAll(effects);
+                count += effectCount;
+            }
             rows.add(ConfigRow.heading(Component.translatable("thirstwastaken2.config.search_results"),
                     Component.translatable("thirstwastaken2.config.search_results.count", count)));
             pinned = 1;
@@ -269,7 +276,7 @@ public final class ThirstConfigScreen extends ScrollingScreen {
     }
 
     /**
-     * Whether Reset also puts back the item list, on the Item Values page, from either of its tabs,
+     * Whether Reset also puts back the item list and its effects, on the Item Values page, from any tab,
      * the same way: the items are no settings of their own, and each row's arrow still resets that
      * item alone.
      */
@@ -356,7 +363,7 @@ public final class ThirstConfigScreen extends ScrollingScreen {
         boolean anyChanged = false;
         for (ConfigEntry<?> entry : resettable()) anyChanged |= !entry.isDefault();
         resetPage.active = anyChanged || (resetsSicknessTables() && SicknessRows.anyChanged())
-                || (resetsItemValues() && ItemValueRows.anyChanged());
+                || (resetsItemValues() && (ItemValueRows.anyChanged() || ItemEffectRows.anyChanged()));
     }
 
     private void select(ConfigCategory category) {
@@ -384,7 +391,10 @@ public final class ThirstConfigScreen extends ScrollingScreen {
     private void resetPage() {
         for (ConfigEntry<?> entry : resettable()) entry.reset();
         if (resetsSicknessTables()) SicknessRows.resetAll();
-        if (resetsItemValues()) ItemValueRows.resetAll();
+        if (resetsItemValues()) {
+            ItemValueRows.resetAll();
+            ItemEffectRows.resetAll();
+        }
         // Controls hold the values they were built with, so rebuild them to show the defaults.
         refreshRows();
     }

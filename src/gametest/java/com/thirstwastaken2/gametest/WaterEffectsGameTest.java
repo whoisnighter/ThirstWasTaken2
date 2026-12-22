@@ -112,6 +112,38 @@ public final class WaterEffectsGameTest {
         helper.succeed();
     }
 
+    /** The config's itemEffects, empty by default: only the listed item gives them, on top of its thirst. */
+    @GameTest
+    public void listedItemsGiveTheirEffects(GameTestHelper helper) {
+        TestFixtures.check(helper, new ThirstConfig().itemEffects.isEmpty(), "no item should give an effect by default");
+        ServerPlayer honey = TestFixtures.mockPlayer(helper);
+        ServerPlayer milk = TestFixtures.mockPlayer(helper);
+        ServerPlayer apple = TestFixtures.mockPlayer(helper);
+        ThirstManager.set(honey, ThirstManager.get(honey).withLevels(4, 0));
+        TestFixtures.withConfig(config -> {
+            config.itemEffects.put("minecraft:honey_bottle", List.of(
+                    new SicknessEffect("thirstwastaken2:upset_stomach", 100, 10, 2),
+                    new SicknessEffect("thirstwastaken2:parched", 0, 10, 1),
+                    new SicknessEffect("missing:effect", 100, 10, 1)));
+            config.itemEffects.put("minecraft:milk_bucket",
+                    List.of(new SicknessEffect("thirstwastaken2:parched", 100, 10, 1)));
+        }, () -> {
+            // Through vanilla's own path, which clears every effect while milk is drunk.
+            new ItemStack(Items.HONEY_BOTTLE).finishUsingItem(honey.level(), honey);
+            new ItemStack(Items.MILK_BUCKET).finishUsingItem(milk.level(), milk);
+            new ItemStack(Items.APPLE).finishUsingItem(apple.level(), apple);
+        });
+        TestFixtures.check(helper, Vanilla.hasEffect(honey, ThirstEffects.UPSET_STOMACH)
+                        && Vanilla.getEffect(honey, ThirstEffects.UPSET_STOMACH).getAmplifier() == 1
+                        && Vanilla.getEffect(honey, ThirstEffects.UPSET_STOMACH).getDuration() == 200,
+                "listed honey should give Upset Stomach II for 10 seconds, got " + honey.getActiveEffects());
+        TestFixtures.check(helper, !Vanilla.hasEffect(honey, ThirstEffects.PARCHED), "a line at 0% should never give its effect");
+        TestFixtures.check(helper, ThirstManager.get(honey).thirst() > 4, "listed honey should still restore thirst");
+        TestFixtures.check(helper, Vanilla.hasEffect(milk, ThirstEffects.PARCHED), "milk should not cure the effect listed for it");
+        TestFixtures.check(helper, apple.getActiveEffects().isEmpty(), "an unlisted item should give nothing");
+        helper.succeed();
+    }
+
     /**
      * Milk and honey are the two drinks vanilla has that are not water, and both used to be worth
      * nothing. Their values live in the config, which merges them into files written before they

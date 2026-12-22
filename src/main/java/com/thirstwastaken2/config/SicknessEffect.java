@@ -25,6 +25,7 @@ import java.util.Objects;
  *
  * <p>The tables are {@code ThirstConfig.sicknessEffects}: difficulty name, then grade name, then lines.
  * The names are {@link #DIFFICULTIES} and {@link #GRADES}, so the file reads as words rather than indices.
+ * {@code ThirstConfig.itemEffects} holds the same lines by item id.
  */
 public final class SicknessEffect {
     /** Every difficulty, Peaceful included, as the file names them. */
@@ -165,19 +166,37 @@ public final class SicknessEffect {
                     cleanGrades.put(grade, defaults(difficulty, grade));
                     continue;
                 }
-                List<SicknessEffect> cleanLines = new ArrayList<>();
-                for (SicknessEffect line : lines) {
-                    if (line == null || line.effect == null || line.effect.isBlank()) continue;
-                    String group = line.group == null || line.group.isBlank() ? null : line.group.trim();
-                    cleanLines.add(new SicknessEffect(line.effect.trim().toLowerCase(Locale.ROOT),
-                            clamp(line.chance, 0, 100), clamp(line.seconds, 1, MAX_SECONDS),
-                            clamp(line.level, 1, MAX_LEVEL), group));
-                }
-                nestPoisonInUpsetStomach(cleanLines);
-                cleanGrades.put(grade, cleanLines);
+                cleanGrades.put(grade, sanitizeLines(lines));
             }
             clean.put(difficulty, cleanGrades);
         }
+        return clean;
+    }
+
+    /**
+     * The config's {@code itemEffects}, cleaned the same way. An item with no lines left is kept, since
+     * the config screen adds the item first and its effects after.
+     */
+    static Map<String, List<SicknessEffect>> sanitizeItems(Map<String, List<SicknessEffect>> items) {
+        Map<String, List<SicknessEffect>> clean = new LinkedHashMap<>();
+        if (items == null) return clean;
+        for (Map.Entry<String, List<SicknessEffect>> entry : items.entrySet()) {
+            if (entry.getKey() == null || entry.getKey().isBlank() || entry.getValue() == null) continue;
+            clean.put(entry.getKey().trim().toLowerCase(Locale.ROOT), sanitizeLines(entry.getValue()));
+        }
+        return clean;
+    }
+
+    private static List<SicknessEffect> sanitizeLines(List<SicknessEffect> lines) {
+        List<SicknessEffect> clean = new ArrayList<>();
+        for (SicknessEffect line : lines) {
+            if (line == null || line.effect == null || line.effect.isBlank()) continue;
+            String group = line.group == null || line.group.isBlank() ? null : line.group.trim();
+            clean.add(new SicknessEffect(line.effect.trim().toLowerCase(Locale.ROOT),
+                    clamp(line.chance, 0, 100), clamp(line.seconds, 1, MAX_SECONDS),
+                    clamp(line.level, 1, MAX_LEVEL), group));
+        }
+        nestPoisonInUpsetStomach(clean);
         return clean;
     }
 

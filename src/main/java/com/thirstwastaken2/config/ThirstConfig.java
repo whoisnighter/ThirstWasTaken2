@@ -5,6 +5,7 @@ import com.thirstwastaken2.config.itemvalues.DefaultItemValues;
 import com.thirstwastaken2.data.ThirstData;
 
 import java.nio.file.Path;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -177,6 +178,12 @@ public final class ThirstConfig {
     public Set<String> itemBlacklist = new LinkedHashSet<>();
     public Map<String, int[]> drinks = DefaultItemValues.drinks();
     public Map<String, int[]> foods = DefaultItemValues.foods();
+    /**
+     * Effects an item gives when eaten or drunk: item id, then lines like {@link #sicknessEffects}'.
+     * Empty by default, for the player to fill. Apart from the thirst values, so an item may restore
+     * thirst and still upset the stomach. See {@code ItemEffects}.
+     */
+    public Map<String, List<SicknessEffect>> itemEffects = new LinkedHashMap<>();
 
     // ---- the mod's own items ----------------------------------------------
     // For a pack that brings its own. Off takes the item's recipes and its creative tab entry away; the
@@ -302,6 +309,7 @@ public final class ThirstConfig {
         if (itemBlacklist == null) itemBlacklist = new LinkedHashSet<>();
         itemBlacklist.remove(null);
         sicknessEffects = SicknessEffect.sanitize(sicknessEffects);
+        itemEffects = SicknessEffect.sanitizeItems(itemEffects);
         if (drinkTagValue == null || drinkTagValue.length != 2) drinkTagValue = new int[]{6, 4};
         if (keywordDrinkValue == null || keywordDrinkValue.length != 2) keywordDrinkValue = new int[]{6, 4};
         if (keywordSoupValue == null || keywordSoupValue.length != 2) keywordSoupValue = new int[]{6, 4};

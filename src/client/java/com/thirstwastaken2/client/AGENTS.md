@@ -19,6 +19,7 @@ alone (`ThirstData.STORAGE`), and only the config screen's AppleSkin settings ar
 | `config/ConfigEntry` | one setting: getter/setter on the live config, its default, its control (`toggle`, `choice`, `grade`, `percent`, `number`) and its lang keys |
 | `config/ConfigRow` | one row of the list: heading, tab strip, setting, note, preview or action button |
 | `config/ItemValueRows` | the per-item thirst values on the Item Values page: one row per listed item, and the row that adds one |
+| `config/ItemEffectRows` | the Effects tab of the Item Values page: `itemEffects`, a heading per item over the effect rows `SicknessRows.addLines` builds, empty by default |
 | `config/SicknessRows` | the sickness tables on the Sickness page, one tab per difficulty: a heading per grade with reset, a row per effect (chance, seconds, level, remove), and the row that adds one |
 | `config/ConfigTheme` | the screen's colours and small drawing helpers |
 | `config/ConfigPreview` | the live thirst bar, food bar and tooltip on the AppleSkin page |

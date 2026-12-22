@@ -2,7 +2,10 @@ package com.thirstwastaken2.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import com.thirstwastaken2.data.ThirstManager;
+import com.thirstwastaken2.effect.ItemEffects;
 import com.thirstwastaken2.purity.WaterPurity;
 import com.thirstwastaken2.tooltip.ThirstTooltip;
 import net.minecraft.network.chat.Component;
@@ -48,9 +51,18 @@ abstract class ItemStackMixin {
     *///?}
 
     @Inject(method = "finishUsingItem", at = @At("HEAD"))
-    private void thirst$onFinishUsing(Level level, LivingEntity entity, CallbackInfoReturnable<ItemStack> cir) {
+    private void thirst$onFinishUsing(Level level, LivingEntity entity, CallbackInfoReturnable<ItemStack> cir,
+                                      @Share("consumed") LocalRef<Item> consumed) {
+        consumed.set(((ItemStack) (Object) this).getItem());
         if (level.isClientSide() || !(entity instanceof Player player)) return;
-        ThirstManager.drinkItem(player, (ItemStack) (Object) this);
+        ThirstManager.restoreFrom(player, (ItemStack) (Object) this);
+    }
+
+    // After vanilla, so milk does not cure the effects listed for it. The stack may be empty by now, hence the item.
+    @Inject(method = "finishUsingItem", at = @At("RETURN"))
+    private void thirst$giveItemEffects(Level level, LivingEntity entity, CallbackInfoReturnable<ItemStack> cir,
+                                        @Share("consumed") LocalRef<Item> consumed) {
+        if (entity instanceof Player player) ItemEffects.give(player, consumed.get());
     }
 
     // 1.21.5 gave the item's own lines a method of their own. Before it they are the item's hover text,

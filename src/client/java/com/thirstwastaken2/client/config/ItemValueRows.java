@@ -29,6 +29,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
 
 /**
  * The per-item thirst values on the Item Values page, so a pack can be tuned without opening the file.
@@ -115,7 +117,11 @@ final class ItemValueRows {
      * the mod that adds them, each group under a heading that opens and closes it.
      */
     static void addPage(List<ConfigRow> rows, Runnable refresh) {
-        rows.add(addRow(refresh));
+        rows.add(addRow(PREFIX + "item_values.add.tooltip", ItemValueRows::isListed, id -> {
+            add(id.toString());
+            // Open the item's group, or the new row would land in a closed one out of sight.
+            EXPANDED.add(id.getNamespace());
+        }, refresh));
         Map<String, List<String>> groups = new LinkedHashMap<>();
         int hidden = 0;
         for (String id : listedIds()) {
@@ -382,25 +388,24 @@ final class ItemValueRows {
     /**
      * A box for an item id and the button that adds it. The box completes the id in grey as it is
      * typed, and Add takes the completion, so {@code melon} is enough for {@code minecraft:melon_slice}.
+     * Add is off for an item {@code isListed} already has.
      */
-    private static ConfigRow addRow(Runnable refresh) {
+    static ConfigRow addRow(String tooltipKey, Predicate<String> isListed, Consumer<Identifier> onAdd, Runnable refresh) {
         Component hint = Component.translatable(PREFIX + "item_values.add.hint");
         EditBox box = new EditBox(ConfigRow.font(), 0, 0, 100, ConfigRow.CONTROL_HEIGHT - 2, hint);
         box.setHint(hint);
         box.setMaxLength(128);
         Button add = Button.builder(Component.translatable(PREFIX + "item_values.add"), button -> {
             Identifier id = complete(box.getValue());
-            if (id == null || isListed(id.toString())) return;
-            add(id.toString());
-            // Open the item's group, or the new row would land in a closed one out of sight.
-            EXPANDED.add(id.getNamespace());
+            if (id == null || isListed.test(id.toString())) return;
+            onAdd.accept(id);
             refresh.run();
         }).bounds(0, 0, ADD_WIDTH, ConfigRow.CONTROL_HEIGHT).build();
-        add.setTooltip(Tooltip.create(Component.translatable(PREFIX + "item_values.add.tooltip")));
+        add.setTooltip(Tooltip.create(Component.translatable(tooltipKey)));
         add.active = false;
         box.setResponder(text -> {
             Identifier id = complete(text);
-            add.active = id != null && !isListed(id.toString());
+            add.active = id != null && !isListed.test(id.toString());
             String full = id == null ? "" : id.toString();
             String typed = text.toLowerCase(Locale.ROOT);
             box.setSuggestion(!typed.isEmpty() && full.startsWith(typed) ? full.substring(typed.length()) : null);
@@ -455,14 +460,14 @@ final class ItemValueRows {
     }
 
     /** The registered item under {@code id}, or {@code null} when its mod is not installed. */
-    private static Item installed(String id) {
+    static Item installed(String id) {
         Identifier identifier = Identifier.tryParse(id);
         if (identifier == null) return null;
         Item item = BuiltInRegistries.ITEM.getOptional(identifier).orElse(Items.AIR);
         return item == Items.AIR ? null : item;
     }
 
-    private static Component name(Item item) {
+    static Component name(Item item) {
         return Component.translatable(item.getDescriptionId());
     }
 

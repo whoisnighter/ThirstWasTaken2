@@ -27,7 +27,8 @@ import java.util.function.IntConsumer;
 /**
  * One difficulty's tab of the sickness tables, on the Sickness page: under each water grade, one
  * row per effect a drink may give (its chance, seconds and level, and a button that takes it off), then
- * a row that adds one. The grade's heading puts back the mod's lines for that grade.
+ * a row that adds one. The grade's heading puts back the mod's lines for that grade. The effect rows
+ * serve {@link ItemEffectRows} too.
  *
  * <p>Edits land in the live config like every other control, and in singleplayer the server reads the
  * same instance from its own thread. So every edit builds new lists and maps and swaps
@@ -40,8 +41,8 @@ final class SicknessRows {
     private static final int LEVEL_WIDTH = 24;
     private static final int ADD_WIDTH = 60;
     private static final int EFFECT_ICON = 18;
-    private static final int REMOVE = 0xFFFF5555;
-    private static final String[] REMOVE_ICON = {
+    static final int REMOVE = 0xFFFF5555;
+    static final String[] REMOVE_ICON = {
             "#......#",
             ".#....#.",
             "..#..#..",
@@ -61,13 +62,35 @@ final class SicknessRows {
                 String grade = SicknessEffect.GRADES[purity];
                 ConfigRow heading = gradeRow(difficulty, grade, purity, refresh);
                 rows.add(heading);
-                List<SicknessEffect> lines = lines(difficulty, grade);
-                for (int index = 0; index < lines.size(); index++) {
-                    rows.add(effectRow(difficulty, grade, index, lines.get(index), refresh).under(heading));
-                }
-                rows.add(addRow(difficulty, grade, refresh).under(heading));
+                addLines(rows, heading, new Lines() {
+                    @Override
+                    public List<SicknessEffect> get() {
+                        return lines(difficulty, grade);
+                    }
+
+                    @Override
+                    public void set(List<SicknessEffect> lines) {
+                        setLines(difficulty, grade, lines);
+                    }
+                }, PREFIX + "add.tooltip", refresh);
             }
         };
+    }
+
+    /** One list of effects in the config, a grade's or an item's. {@code set} swaps in a new list, never edits one. */
+    interface Lines {
+        List<SicknessEffect> get();
+
+        void set(List<SicknessEffect> lines);
+    }
+
+    /** The rows of one list, under its {@code heading}: one per effect, then the row that adds one. */
+    static void addLines(List<ConfigRow> rows, ConfigRow heading, Lines lines, String addTooltipKey, Runnable refresh) {
+        List<SicknessEffect> shown = lines.get();
+        for (int index = 0; index < shown.size(); index++) {
+            rows.add(effectRow(lines, index, shown.get(index), refresh).under(heading));
+        }
+        rows.add(addRow(lines, addTooltipKey, refresh).under(heading));
     }
 
     // ---- rows ---------------------------------------------------------------
@@ -78,9 +101,6 @@ final class SicknessRows {
      */
     private static ConfigRow gradeRow(String difficulty, String grade, int purity, Runnable refresh) {
         Component title = ConfigEntry.gradeName(purity);
-        Component chance = Component.translatable(PREFIX + "chance");
-        Component seconds = Component.translatable(PREFIX + "seconds");
-        Component level = Component.translatable(PREFIX + "level");
         AbstractWidget background = ClientVanilla.canvas(0, ConfigRow.OPTION_HEIGHT, title, (graphics, widget, mouseX, mouseY) -> {
             int x = widget.getX();
             int y = widget.getY();
@@ -92,14 +112,9 @@ final class SicknessRows {
             // The grade's name carries its tooltip colour, which wins over the colour passed here.
             ConfigTheme.clippedText(graphics, ConfigRow.font(), title, x + ConfigRow.PADDING, textY,
                     columns[0] - ConfigRow.GAP - x - ConfigRow.PADDING, ConfigTheme.TEXT);
-            centred(graphics, chance, columns[0], CHANCE_WIDTH, textY);
-            centred(graphics, seconds, columns[1], SECONDS_WIDTH, textY);
-            centred(graphics, level, columns[2], LEVEL_WIDTH, textY);
+            paintColumnNames(graphics, columns, textY);
         });
-        background.setTooltip(Tooltip.create(Component.empty().append(title)
-                .append("\n").append(Component.translatable(PREFIX + "chance.tooltip"))
-                .append("\n").append(Component.translatable(PREFIX + "seconds.tooltip"))
-                .append("\n").append(Component.translatable(PREFIX + "level.tooltip"))));
+        background.setTooltip(Tooltip.create(columnLegend(title)));
 
         Component resetLabel = Component.translatable(PREFIX + "reset_grade");
         AbstractWidget reset = ClientVanilla.button(ConfigRow.RESET_WIDTH, ConfigRow.CONTROL_HEIGHT, resetLabel, () -> {
@@ -131,7 +146,7 @@ final class SicknessRows {
     }
 
     /** One effect: its icon and name, its chance, seconds and level, and the button that takes it off. */
-    private static ConfigRow effectRow(String difficulty, String grade, int index, SicknessEffect line, Runnable refresh) {
+    static ConfigRow effectRow(Lines lines, int index, SicknessEffect line, Runnable refresh) {
         Identifier id = Identifier.tryParse(line.effect);
         Holder<MobEffect> effect = id == null ? null : Vanilla.mobEffect(id);
         Component name = effect == null ? Component.literal(line.effect)
@@ -159,17 +174,17 @@ final class SicknessRows {
                 : Component.translatable(PREFIX + "grouped", line.effect, line.group)));
 
         EditBox chance = numberBox(CHANCE_WIDTH, line.chance, 0, 100, "chance",
-                value -> update(difficulty, grade, index, edited -> edited.chance = value));
+                value -> update(lines, index, edited -> edited.chance = value));
         EditBox seconds = numberBox(SECONDS_WIDTH, line.seconds, 1, SicknessEffect.MAX_SECONDS, "seconds",
-                value -> update(difficulty, grade, index, edited -> edited.seconds = value));
+                value -> update(lines, index, edited -> edited.seconds = value));
         EditBox level = numberBox(LEVEL_WIDTH, line.level, 1, SicknessEffect.MAX_LEVEL, "level",
-                value -> update(difficulty, grade, index, edited -> edited.level = value));
+                value -> update(lines, index, edited -> edited.level = value));
 
         Component removeLabel = Component.translatable(PREFIX + "remove");
         AbstractWidget remove = ClientVanilla.button(ConfigRow.RESET_WIDTH, ConfigRow.CONTROL_HEIGHT, removeLabel, () -> {
-            List<SicknessEffect> next = SicknessEffect.copyOf(lines(difficulty, grade));
+            List<SicknessEffect> next = SicknessEffect.copyOf(lines.get());
             if (index < next.size()) next.remove(index);
-            setLines(difficulty, grade, next);
+            lines.set(next);
             refresh.run();
         }, (graphics, widget, mouseX, mouseY) -> ConfigRow.paintIconButton(graphics, widget, REMOVE_ICON, REMOVE));
         remove.setTooltip(Tooltip.create(removeLabel));
@@ -198,7 +213,7 @@ final class SicknessRows {
      * typed, and Add takes the completion, so {@code poi} is enough for {@code minecraft:poison}. A new
      * line starts at a certain chance, 10 seconds, level I.
      */
-    private static ConfigRow addRow(String difficulty, String grade, Runnable refresh) {
+    static ConfigRow addRow(Lines lines, String tooltipKey, Runnable refresh) {
         Component hint = Component.translatable(PREFIX + "add.hint");
         EditBox box = new EditBox(ConfigRow.font(), 0, 0, 100, ConfigRow.CONTROL_HEIGHT - 2, hint);
         box.setHint(hint);
@@ -206,12 +221,12 @@ final class SicknessRows {
         Button add = Button.builder(Component.translatable(PREFIX + "add"), button -> {
             Identifier id = complete(box.getValue());
             if (id == null) return;
-            List<SicknessEffect> next = SicknessEffect.copyOf(lines(difficulty, grade));
+            List<SicknessEffect> next = SicknessEffect.copyOf(lines.get());
             next.add(new SicknessEffect(id.toString(), 100, 10, 1));
-            setLines(difficulty, grade, next);
+            lines.set(next);
             refresh.run();
         }).bounds(0, 0, ADD_WIDTH, ConfigRow.CONTROL_HEIGHT).build();
-        add.setTooltip(Tooltip.create(Component.translatable(PREFIX + "add.tooltip")));
+        add.setTooltip(Tooltip.create(Component.translatable(tooltipKey)));
         add.active = false;
         box.setResponder(text -> {
             Identifier id = complete(text);
@@ -265,12 +280,27 @@ final class SicknessRows {
         return Integer.parseInt(text) <= max;
     }
 
+    /** The names of the three number columns, over them. */
+    static void paintColumnNames(GuiGraphicsExtractor graphics, int[] columns, int y) {
+        centred(graphics, Component.translatable(PREFIX + "chance"), columns[0], CHANCE_WIDTH, y);
+        centred(graphics, Component.translatable(PREFIX + "seconds"), columns[1], SECONDS_WIDTH, y);
+        centred(graphics, Component.translatable(PREFIX + "level"), columns[2], LEVEL_WIDTH, y);
+    }
+
+    /** A heading's tooltip: {@code title}, then what each number column holds. */
+    static Component columnLegend(Component title) {
+        return Component.empty().append(title)
+                .append("\n").append(Component.translatable(PREFIX + "chance.tooltip"))
+                .append("\n").append(Component.translatable(PREFIX + "seconds.tooltip"))
+                .append("\n").append(Component.translatable(PREFIX + "level.tooltip"));
+    }
+
     private static void centred(GuiGraphicsExtractor graphics, Component text, int x, int width, int y) {
         ClientVanilla.text(graphics, ConfigRow.font(), text, x + (width - ConfigRow.font().width(text)) / 2, y, ConfigTheme.MUTED);
     }
 
     /** The left edge of each column, right to left from {@code right}: chance, seconds, level, remove. */
-    private static int[] columnsFrom(int right) {
+    static int[] columnsFrom(int right) {
         int remove = right - ConfigRow.RESET_WIDTH;
         int level = remove - ConfigRow.GAP - LEVEL_WIDTH;
         int seconds = level - ConfigRow.GAP - SECONDS_WIDTH;
@@ -325,11 +355,11 @@ final class SicknessRows {
      * come from the config as it is now, not from the line the row was built with, so editing one box
      * never puts back an older value of another.
      */
-    private static void update(String difficulty, String grade, int index, Consumer<SicknessEffect> edit) {
-        List<SicknessEffect> next = SicknessEffect.copyOf(lines(difficulty, grade));
+    private static void update(Lines lines, int index, Consumer<SicknessEffect> edit) {
+        List<SicknessEffect> next = SicknessEffect.copyOf(lines.get());
         if (index >= next.size()) return;
         edit.accept(next.get(index));
-        setLines(difficulty, grade, next);
+        lines.set(next);
     }
 
     /** Swaps in new tables with {@code lines} under {@code difficulty} and {@code grade}. */

@@ -6,6 +6,7 @@ import com.thirstwastaken2.api.ThirstEvents;
 import com.thirstwastaken2.compat.FarmersDelight;
 import com.thirstwastaken2.config.ThirstConfig;
 import com.thirstwastaken2.damage.ThirstDamageTypes;
+import com.thirstwastaken2.effect.ItemEffects;
 import com.thirstwastaken2.effect.ThirstEffects;
 import com.thirstwastaken2.effect.UpsetStomach;
 import com.thirstwastaken2.item.ThirstItems;
@@ -204,7 +205,17 @@ public final class ThirstManager {
                 && WaterPurity.quality(stack) instanceof WaterQuality.Fresh fresh && fresh.purity() >= WaterPurity.BOILED;
     }
 
+    /** Everything eating or drinking {@code stack} does here: its thirst, then the effects the config lists for it. */
     public static void drinkItem(Player player, ItemStack stack) {
+        restoreFrom(player, stack);
+        ItemEffects.give(player, stack.getItem());
+    }
+
+    /**
+     * The thirst half of {@link #drinkItem}, for vanilla's own eating and drinking, which gives the item's
+     * effects only once vanilla is done: milk would otherwise cure what it had just given.
+     */
+    public static void restoreFrom(Player player, ItemStack stack) {
         int[] value = ThirstApi.thirstValues(stack);
         if (value == null) return;
         boolean quenches = WaterPurity.applyEffects(player, stack);

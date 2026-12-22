@@ -92,6 +92,7 @@ Every setting at its default. The long lists are cut short here; see
   "foods": {
     "minecraft:apple": [2, 0]
   },
+  "itemEffects": {},
   "enableBowls": true,
   "enableWaterskin": true,
   "enableCopperCanteen": true,
@@ -252,6 +253,25 @@ support another mod. Ids for mods that are not installed are ignored.
 ### itemBlacklist
 
 Empty by default. Items listed here restore nothing.
+
+### itemEffects
+
+Empty by default. Effects an item gives when eaten or drunk, on top of any thirst it restores. Edit
+them on the **Effects** tab of the **Item Values** page. Each effect has the same fields as in
+[sicknessEffects](#sicknesseffects):
+
+```json
+"itemEffects": {
+  "minecraft:honey_bottle": [
+    { "effect": "thirstwastaken2:upset_stomach", "chance": 50, "seconds": 30, "level": 1 }
+  ]
+}
+```
+
+![The Effects tab: a Honey Bottle that can give Upset Stomach and Parched, and a Milk Bucket that gives Nausea](/screenshots/config/item-effects.png)
+
+An entry for `minecraft:potion` covers every potion and the water bottle. `extendSicknessEffects`
+applies here too. The list is read on the server.
 
 ### enableDrinkTagMatching
 

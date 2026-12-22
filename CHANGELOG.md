@@ -18,6 +18,10 @@ All notable changes to ThirstWasTaken2 are documented in this file.
 - Kaleidoscope: Dimensions wine, on NeoForge 1.21.1 and Forge 1.20.1: its wines, meads, sodas and juice
   buckets restore thirst, spirits restore none.
 
+- Any item can give effects when it's eaten or drunk, such as Upset Stomach from a bad brew or Parched
+  from strong liquor. The list is empty by default and is filled in on the new Effects tab of the Item
+  Values settings page.
+
 ### Fixed
 
 - Create Stuff 'N Additions, on NeoForge 1.21.1 and Forge 1.20.1: a Spout fills its jetpacks and tanks
