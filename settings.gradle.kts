@@ -16,14 +16,14 @@ pluginManagement {
 
 plugins {
     // One source tree, one jar per Minecraft version. See the root AGENTS.md.
-    id("dev.kikugie.stonecutter") version "0.10"
+    id("dev.kikugie.stonecutter") version "0.10.1"
     // 26.1 dropped obfuscation, which changed how Loom consumes mod dependencies. This applies the
     // Loom variant each version needs and keeps `modImplementation` meaning the same thing on both.
     id("dev.kikugie.loom-back-compat") version "0.4.3"
     // NeoForge's build plugin, for the one NeoForge node. Resolved here and applied only by
     // build.neoforge.gradle.kts: applying it to a Fabric node would put a second Minecraft provider
     // on a project Loom already owns.
-    id("net.neoforged.moddev") version "2.0.148" apply false
+    id("net.neoforged.moddev") version "2.0.151" apply false
     // The same plugin family for MinecraftForge, for the 1.20.1 Forge node, applied only by
     // build.forge.gradle.kts. It remaps Minecraft and mod dependencies to Mojang's names for development
     // and the jar back to SRG names for players.
