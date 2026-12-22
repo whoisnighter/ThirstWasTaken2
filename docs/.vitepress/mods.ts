@@ -62,6 +62,16 @@ export const INTEGRATIONS: Mod[] = [
     link: '/docs/integrations/serene-seasons'
   },
   {
+    name: 'Vampirism',
+    icon: 'https://cdn.modrinth.com/data/jVZ0F1wn/icon.png',
+    link: '/docs/integrations/vampirism'
+  },
+  {
+    name: "Traveler's Backpack",
+    icon: 'https://cdn.modrinth.com/data/rlloIFEV/271b2133a315ee3d864ea5a429472f0e71591fe3_96.webp',
+    link: '/docs/integrations/travelers-backpack'
+  },
+  {
     name: 'Spelunkery',
     icon: 'https://cdn.modrinth.com/data/krskFMfA/465cfcd453c22ee5a09884ede98a0442e97658c5.png',
     link: '/docs/integrations/spelunkery'
@@ -165,7 +175,8 @@ export const LETS_DO: Mod[] = [
 ]
 
 // The Kaleidoscope mods, grouped under Kaleidoscope Cookery the same way: its addons Flora and Chinese
-// Food in kaleidoscope-cookery/, then Kaleidoscope Tavern, a mod of its own that keeps its page outside.
+// Food in kaleidoscope-cookery/, then Kaleidoscope Tavern, a mod of its own that keeps its page outside, and
+// Tavern's own addons World Liquor and Dimensions wine, back inside.
 export const KALEIDOSCOPE_COOKERY: Mod = {
   name: 'Kaleidoscope Cookery',
   icon: 'https://media.forgecdn.net/avatars/thumbnails/1361/462/64/64/638884307253099520.png',
@@ -187,5 +198,15 @@ export const KALEIDOSCOPE_ADDONS: Mod[] = [
     name: 'Kaleidoscope Tavern',
     icon: 'https://cdn.modrinth.com/data/r9RZvhiJ/b96860512d16e72dcaa30b15cb0b9b25c18a38e8.png',
     link: '/docs/integrations/kaleidoscope-tavern'
+  },
+  {
+    name: 'Kaleidoscope World Liquor',
+    icon: 'https://cdn.modrinth.com/data/ePVLCraM/66d5ada083b4ea7473fa231708c139e0a4019184.png',
+    link: '/docs/integrations/kaleidoscope-cookery/kaleidoscope-world-liquor'
+  },
+  {
+    name: 'Kaleidoscope: Dimensions wine',
+    icon: 'https://cdn.modrinth.com/data/BrGJp2pm/458fb8e8b69f02e825170e606af59351d32acab3_96.webp',
+    link: '/docs/integrations/kaleidoscope-cookery/kaleidoscope-dimensions-wine'
   }
 ]

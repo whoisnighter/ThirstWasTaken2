@@ -122,6 +122,8 @@
   "thirstwastaken2.config.food_heal_min_thirst_percent.tooltip": "Насколько полной должна быть шкала жажды, чтобы еда лечила.",
   "thirstwastaken2.config.quenched_heal_min_food_percent": "Лечение утолением: мин. голод",
   "thirstwastaken2.config.quenched_heal_min_food_percent.tooltip": "Насколько полной должна быть шкала голода, чтобы лечило утоление.",
+  "thirstwastaken2.config.vampires_never_thirst": "Вампиры без жажды",
+  "thirstwastaken2.config.vampires_never_thirst.tooltip": "С Vampirism вампиры не испытывают жажды, и её шкала не показывается.",
   "thirstwastaken2.config.cold_sweat_climate": "Климат Cold Sweat",
   "thirstwastaken2.config.cold_sweat_climate.tooltip": "С Cold Sweat жажда зависит от температуры, которую он измеряет вокруг вас, с учётом очагов и тени, а не от биома.",
   "thirstwastaken2.config.serene_seasons_climate": "Климат Serene Seasons",

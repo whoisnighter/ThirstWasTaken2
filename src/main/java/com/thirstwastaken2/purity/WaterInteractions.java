@@ -260,7 +260,8 @@ public final class WaterInteractions {
         while ((action = END_OF_TICK.poll()) != null) action.run();
     }
 
-    private static void storeInCauldron(Level level, BlockPos pos, WaterQuality quality) {
+    /** Records {@code quality} on the water cauldron at {@code pos}; nothing when no water cauldron is there. */
+    public static void storeInCauldron(Level level, BlockPos pos, WaterQuality quality) {
         BlockState after = level.getBlockState(pos);
         if (!after.hasProperty(WaterPurity.BLOCK_PURITY)) return;
         level.setBlock(pos, after.setValue(WaterPurity.BLOCK_PURITY, WaterPurity.storedValue(quality)),

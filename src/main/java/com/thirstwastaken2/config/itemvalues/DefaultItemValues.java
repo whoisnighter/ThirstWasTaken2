@@ -70,6 +70,8 @@ public final class DefaultItemValues {
         LetsDoItemValues.meadowDrinks(values);
         FarmersDelightAddonItemValues.youkaisFeastsDrinks(values);
         OtherModItemValues.hexaliaDrinks(values);
+        KaleidoscopeItemValues.kaleidoscopeWorldLiquorDrinks(values);
+        KaleidoscopeItemValues.kaleidoscopeDimensionsWineDrinks(values);
         return values;
     }
 
@@ -200,6 +202,10 @@ public final class DefaultItemValues {
         FarmersDelightAddonItemValues.youkaisFeastsFoods(foods);
         // And for Hexalia, added after that.
         OtherModItemValues.hexaliaDrinks(drinks);
+        // And for Kaleidoscope World Liquor and Dimensions wine, added after that.
+        KaleidoscopeItemValues.kaleidoscopeWorldLiquorDrinks(drinks);
+        KaleidoscopeItemValues.kaleidoscopeDimensionsWineDrinks(drinks);
+        KaleidoscopeItemValues.kaleidoscopeDimensionsWineFoods(foods);
     }
 
     static void put(Map<String, int[]> values, int thirst, int quenched, String... ids) {

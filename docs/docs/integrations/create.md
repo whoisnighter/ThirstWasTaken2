@@ -39,6 +39,10 @@ The recipe unlocks once a Nozzle is picked up.
   water keeps its grade, and a waterskin only takes water of the grade it already holds.
 - Water of different grades does not mix in one tank or pipe.
 
+## Create Stuff 'N Additions
+
+A Spout fills its jetpacks and tanks with water of any grade. They do not remember the grade.
+
 ## Create Pipes n Physics
 
 On NeoForge 1.21.1, [Create Pipes n Physics](https://modrinth.com/mod/create-pipes-n-physics) changes

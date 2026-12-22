@@ -62,7 +62,7 @@ public final class ThirstHud {
     public static boolean shouldRender(Player player) {
         if (player == null || player.getVehicle() instanceof LivingEntity) return false;
         Minecraft minecraft = Minecraft.getInstance();
-        return !ClientVanilla.isHudHidden(minecraft) && ThirstManager.get(player).enabled();
+        return !ClientVanilla.isHudHidden(minecraft) && ThirstManager.hasThirst(player);
     }
 
     /** {@code stackTop} is the y the loader assigned this row in the right-hand status bar stack. */

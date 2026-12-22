@@ -130,6 +130,11 @@ deps.little_logistics = "TgyyhU8M"
 deps.cooking_for_blockheads = "TnEc2M44"
 # 7.3.44+forge-1.20.1.
 deps.balm = "dDN38ae7"
+
+# Vampirism, pinned by Modrinth version id. Vampires have no thirst. See src/main/vampirism/AGENTS.md.
+# 1.20.1-1.10.17, the Forge upload.
+deps.vampirism = "yg8B0dzt"
+
 [fabric."1.21.1"]
 # One jar for both: nothing the mod touches moved between 1.21 and 1.21.1.
 mod.mc_compat = ">=1.21 <=1.21.1"
@@ -246,6 +251,10 @@ deps.glitchcore = "sux8kYHe"
 deps.cooking_for_blockheads = "XhMuHJNc"
 # 21.0.68+fabric-1.21.1.
 deps.balm = "miz9Tmdt"
+
+# Traveler's Backpack, pinned by Modrinth version id, since its loaders number their builds apart.
+# 1.21.1-10.1.41, the Fabric upload.
+deps.travelers_backpack = "BqIKn7m0"
 
 [neoforge."1.21.1"]
 # NeoForge on 1.21.1 only. 1.21 is NeoForge 21.0, a separate generation, so unlike the Fabric jar this
@@ -409,6 +418,14 @@ deps.cooking_for_blockheads = "kwme0Brg"
 # 21.0.68+neoforge-1.21.1.
 deps.balm = "b9HO7oBA"
 
+# Vampirism, pinned by Modrinth version id. Vampires have no thirst. See src/main/vampirism/AGENTS.md.
+# 1.21-1.10.14, the NeoForge upload.
+deps.vampirism = "r1b70uVG"
+
+# Traveler's Backpack, pinned by Modrinth version id, since its loaders number their builds apart.
+# 1.21.1-10.1.43, the NeoForge upload.
+deps.travelers_backpack = "AhoYalvq"
+
 ["1.21.11"]
 mod.mc_releases = ["1.21.11"]
 
@@ -515,6 +532,13 @@ deps.epherolib = "7937982"
 deps.cooking_for_blockheads = "RW5riyYJ"
 # 26.1.2.16+neoforge-26.1.2.
 deps.balm = "wBV5FZRc"
+
+# Vampirism, pinned by Modrinth version id. Vampires have no thirst. See src/main/vampirism/AGENTS.md.
+# 26.1.2-2.0.0-beta.5, the NeoForge upload.
+deps.vampirism = "iEt5yPoe"
+# The library Vampirism 2.0 requires; its Helper names it, so it is on the compile classpath too.
+# 26.1.2-1.0.0-beta.5, the NeoForge upload.
+deps.factionapi = "qyLodXaw"
 
 ["26.2.x"]
 # Releases to mark compatible when publishing.

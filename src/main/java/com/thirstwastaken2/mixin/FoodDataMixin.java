@@ -18,8 +18,12 @@ import org.spongepowered.asm.mixin.injection.At;
  *
  * <p>Wrapped, not redirected: a second {@code @Redirect} of the same call fails to apply and crashes the
  * game, as Hexalia's before 1.3.8.2 did (issue #66). A wrap chains with other mods' wraps and redirects.
+ *
+ * <p>Applied after the default priority and not required: Self-Sustainable replaces the whole method with
+ * one that never heals (issue #75). Mixin refuses to inject into a method merged by a mixin of the same
+ * priority, and a replaced method may hold neither heal. The gametests prove both wraps on vanilla's.
  */
-@Mixin(FoodData.class)
+@Mixin(value = FoodData.class, priority = 1100)
 abstract class FoodDataMixin {
     // FoodData#tick took any Player until 1.21.2 narrowed it to ServerPlayer, and heals through it.
     //? if >=1.21.2 {
@@ -31,7 +35,7 @@ abstract class FoodDataMixin {
 
     @Shadow public abstract float getSaturationLevel();
 
-    @WrapOperation(method = "tick", at = @At(value = "INVOKE", ordinal = 0, target = HEAL))
+    @WrapOperation(method = "tick", require = 0, at = @At(value = "INVOKE", ordinal = 0, target = HEAL))
     //? if >=1.21.2 {
     private void thirst$healWithSaturation(ServerPlayer player, float amount, Operation<Void> heal) {
     //?} else
@@ -40,7 +44,7 @@ abstract class FoodDataMixin {
         else heal.call(player, amount);
     }
 
-    @WrapOperation(method = "tick", at = @At(value = "INVOKE", ordinal = 1, target = HEAL))
+    @WrapOperation(method = "tick", require = 0, at = @At(value = "INVOKE", ordinal = 1, target = HEAL))
     //? if >=1.21.2 {
     private void thirst$healWithHunger(ServerPlayer player, float amount, Operation<Void> heal) {
     //?} else

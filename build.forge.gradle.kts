@@ -208,6 +208,13 @@ dependencies {
         // Keeps `-PwithoutOptional=create` in the agent scripts a known name while the line above is off.
         optionalRunMods.include(listOf("create"))
     }
+    findProperty("deps.vampirism")?.let { vampirism ->
+        // Asked through its Helper alone, but its Forge jar is in SRG names, so it is remapped like the others.
+        modCompileOnly("maven.modrinth:vampirism:$vampirism") { isTransitive = false }
+        // Off in runClient by default, for the reason build.neoforge.gradle.kts gives.
+        // runClientMod(listOf("vampirism"), "maven.modrinth:vampirism:$vampirism") { isTransitive = false }
+        optionalRunMods.include(listOf("vampirism"))
+    }
     findProperty("deps.serene_seasons")?.let { sereneSeasons ->
         val glitchCore = property("deps.glitchcore").toString()
         // Read through its API alone, but its Forge jar is in SRG names, so it is remapped like the other

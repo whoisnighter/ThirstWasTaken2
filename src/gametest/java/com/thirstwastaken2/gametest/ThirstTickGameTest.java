@@ -1,6 +1,7 @@
 package com.thirstwastaken2.gametest;
 
 import com.thirstwastaken2.config.ThirstConfig;
+import com.thirstwastaken2.data.HealthRegen;
 import com.thirstwastaken2.data.ThirstData;
 import com.thirstwastaken2.data.ThirstManager;
 import com.thirstwastaken2.item.ThirstItems;
@@ -131,6 +132,30 @@ public final class ThirstTickGameTest {
             ThirstManager.tickPlayer(control);
             TestFixtures.check(helper, !ThirstManager.get(control).equals(on),
                     "the same state should drain for an ordinary player, or the two checks above prove nothing");
+        });
+        helper.succeed();
+    }
+
+    /** A vampire with Vampirism, which is never installed here, so the player stands in for one. */
+    @GameTest
+    public void exemptPlayersHaveNoThirst(GameTestHelper helper) {
+        atDifficulty(helper, Difficulty.NORMAL, () -> {
+            ThirstData low = new ThirstData(3, 0, OVER_A_POINT, true);
+            ServerPlayer vampire = player(helper, low);
+            ThirstManager.setThirstless(player -> player == vampire);
+            try {
+                ThirstManager.tickPlayer(vampire);
+                TestFixtures.check(helper, ThirstManager.get(vampire).equals(low), "an exempt player should not drain");
+                TestFixtures.check(helper, !ThirstManager.hasThirst(vampire), "an exempt player should have no thirst");
+                TestFixtures.check(helper, !HealthRegen.blocksFoodHeal(vampire), "a dry bar should not stop an exempt player healing");
+                TestFixtures.withConfig(config -> config.vampiresNeverThirst = false, () -> {
+                    TestFixtures.check(helper, ThirstManager.hasThirst(vampire), "the switch off should give thirst back");
+                    ThirstManager.tickPlayer(vampire);
+                    TestFixtures.check(helper, ThirstManager.get(vampire).thirst() == 2, "and the drain with it");
+                });
+            } finally {
+                ThirstManager.setThirstless(null);
+            }
         });
         helper.succeed();
     }

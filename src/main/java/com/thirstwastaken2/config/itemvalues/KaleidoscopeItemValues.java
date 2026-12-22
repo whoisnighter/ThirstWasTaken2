@@ -5,7 +5,7 @@ import java.util.Map;
 import static com.thirstwastaken2.config.itemvalues.DefaultItemValues.putMissing;
 
 /**
- * What the drinks and foods of the Kaleidoscope mods: Cookery, Flora, Chinese Food and Tavern. restore by default. Every entry goes in with
+ * What the drinks and foods of the Kaleidoscope mods: Cookery, Flora, Chinese Food, Tavern, World Liquor and Dimensions wine restore by default. Every entry goes in with
  * {@code putIfAbsent}, so one call fills a fresh config and brings an older file up to date without
  * overwriting a player's edit. {@link DefaultItemValues} calls them, in the order that keeps a new
  * file's entries where they always were.
@@ -130,5 +130,63 @@ final class KaleidoscopeItemValues {
     static void kaleidoscopeTavernFoods(Map<String, int[]> foods) {
         putMissing(foods, 2, 0, "kaleidoscope_tavern:grape", "kaleidoscope_tavern:ice_grape",
                 "kaleidoscope_tavern:gold_grape", "kaleidoscope_tavern:green_grape");
+    }
+
+    /**
+     * Kaleidoscope World Liquor's drinks, a Tavern addon (issue #68), by id alone and on Tavern's scale; see
+     * {@link #kaleidoscopeTavernDrinks}. Its NeoForge and Forge builds share the ids. The spirits are at zero
+     * as Tavern's are, wine, sake and cocktails a wine's value, cider and kvass a beer's, and the drinks with
+     * no alcohol a juice's. Two of its drinks are registered under {@code smc}. The ice cream and the
+     * pudding are not drinks and the crisps are dry, so none of them is here.
+     */
+    static void kaleidoscopeWorldLiquorDrinks(Map<String, int[]> drinks) {
+        String mod = "kaleidoscope_world_liquor:";
+        for (String spirit : new String[]{"bombay_sapphire_gin", "jack_daniel", "smirnoff_red_vodka", "absolut_vodka",
+                "pina_colada", "maotai", "bacardi_carta_blanca", "spiryt_vodka", "skyy_vodka", "johnnie_walker",
+                "bamboo_leaf_green_liquor"}) {
+            // pina_colada is Malibu, a rum; the cocktail is pine_colada.
+            putMissing(drinks, 0, 0, mod + spirit);
+        }
+        for (String mixed : new String[]{"lafite_1982", "dassai", "jerk", "cosmopolitan", "shrimp_cocktail",
+                "around_the_world", "long_island_iced_tea", "pine_colada", "highball", "gin_tonic"}) {
+            putMissing(drinks, 3, 1, mod + mixed);
+        }
+        putMissing(drinks, 5, 2, mod + "strongbow", mod + "kwas_chlebowy", "smc:friends_drink");
+        putMissing(drinks, 6, 4, mod + "cool_tea", mod + "sour_plum", mod + "cola", mod + "tonic_water", "smc:ice_tea");
+    }
+
+    /**
+     * Kaleidoscope: Dimensions wine's drinks, a Tavern addon (issue #68), by id alone and on Tavern's scale;
+     * see {@link #kaleidoscopeTavernDrinks}. What its barrel ferments from juice is a wine, whatever it is
+     * called; from honey a mead, with the beer; from lava a spirit; and the three sodas and the nectar, made
+     * from sugar water, are a juice's. The 1.20.1 build lacks some of the ids, which are never matched.
+     */
+    static void kaleidoscopeDimensionsWineDrinks(Map<String, int[]> drinks) {
+        String mod = "kaleidoscope_dim_wine:";
+        for (String wine : new String[]{"bocchi", "crimson_crescendo", "ethereal_noble", "black_bone_lafite",
+                "abyssal_porter", "silent_sherry", "forgotten_margarita", "phantom_dream_bubble", "end_starlight",
+                "divine_embryo_port", "draconic_blood_wine", "cave_glowbrew", "dawnlight_dew", "dead_end_spittle",
+                "snakeskin_liqueur", "frostvein_beastblood", "rangers_satchel", "embereye", "stagcall_monsoon",
+                "thornheart", "druids_secret_brew", "moorglow_birds_song", "perennial_frost", "giants_hymn",
+                "goblins_stash", "divine_offering_brew", "divine_energy_mist", "swet_fizz", "gravitite_drunk",
+                "healing_elixir", "gingerbread_warmer", "unbound_skyborn", "divinity", "star_trail", "aurora",
+                "eclipse", "lunar_eclipse", "deep_freeze", "blood_moon", "abyss", "blazing_sun", "wind_trace"}) {
+            putMissing(drinks, 3, 1, mod + wine);
+        }
+        putMissing(drinks, 5, 2, mod + "budweiser_beer", mod + "honeythorn_mead", mod + "beeswax_honey_wine",
+                mod + "sweet_crystal_honey", mod + "royal_honey_brew");
+        putMissing(drinks, 0, 0, mod + "wart_hennessy", mod + "blaze_martell", mod + "magma_royal_salute",
+                mod + "chorus_cognac", mod + "dragons_breath_brandy");
+        putMissing(drinks, 6, 4, mod + "sprite", mod + "pepsi", mod + "fanta", mod + "pollen_nectar");
+        for (String fruit : new String[]{"crimson_grape", "warped_grape", "dreamfruit", "torchberries",
+                "frostheart_fruit", "enchanted_berry", "lunar_berries", "abyssal_fruit", "silver_pungency_fruit"}) {
+            putMissing(drinks, 6, 4, mod + fruit + "_juice_bucket");
+        }
+    }
+
+    /** Dimensions wine's fruit, eaten raw, at the value of Tavern's grapes; see {@link #kaleidoscopeTavernFoods}. */
+    static void kaleidoscopeDimensionsWineFoods(Map<String, int[]> foods) {
+        putMissing(foods, 2, 0, "kaleidoscope_dim_wine:crimson_grape", "kaleidoscope_dim_wine:warped_grape",
+                "kaleidoscope_dim_wine:dreamfruit", "kaleidoscope_dim_wine:frostheart_fruit");
     }
 }

@@ -122,6 +122,8 @@
   "thirstwastaken2.config.food_heal_min_thirst_percent.tooltip": "食物回血所需的口渴條比例。",
   "thirstwastaken2.config.quenched_heal_min_food_percent": "解渴值回血：最低飢餓",
   "thirstwastaken2.config.quenched_heal_min_food_percent.tooltip": "解渴值回血所需的飢餓條比例。",
+  "thirstwastaken2.config.vampires_never_thirst": "吸血鬼不會口渴",
+  "thirstwastaken2.config.vampires_never_thirst.tooltip": "安裝 Vampirism 時，吸血鬼不會口渴，也不顯示口渴條。",
   "thirstwastaken2.config.cold_sweat_climate": "Cold Sweat 氣候",
   "thirstwastaken2.config.cold_sweat_climate.tooltip": "安裝 Cold Sweat 時，口渴按它在你周圍測得的溫度（含壁爐與陰涼）消耗，而非生態域溫度。",
   "thirstwastaken2.config.serene_seasons_climate": "Serene Seasons 季節",

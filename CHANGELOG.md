@@ -4,8 +4,25 @@ All notable changes to ThirstWasTaken2 are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- Traveler's Backpack, on Fabric and NeoForge 1.21.1:
+  - Water taken up with the Hose keeps its grade in the tank, sea water included, and so does water
+    moved in or out of a tank with a bucket.
+  - Drinking through the Hose restores thirst like a water bottle of that grade, and uses a bottle's
+    worth of water instead of a whole bucket.
+- Vampirism, on NeoForge 1.21.1 and 26.1.x and Forge 1.20.1: vampires never get thirsty and have no
+  thirst bar. A new setting, Vampires Never Thirst, turns this off.
+- Kaleidoscope World Liquor, on NeoForge 1.21.1 and 26.1.x and Forge 1.20.1: its wines, cocktails and
+  soft drinks restore thirst, spirits restore none.
+- Kaleidoscope: Dimensions wine, on NeoForge 1.21.1 and Forge 1.20.1: its wines, meads, sodas and juice
+  buckets restore thirst, spirits restore none.
+
 ### Fixed
 
+- Create Stuff 'N Additions, on NeoForge 1.21.1 and Forge 1.20.1: a Spout fills its jetpacks and tanks
+  all the way again, instead of stopping after the first bucket.
+- Self-Sustainable, on Fabric 1.21.1, no longer crashes the game at launch.
 - Bountiful Fares 3.1.0 and later, on Fabric and NeoForge 1.21.1: its renamed Cup keeps the grade of its
   water again, and its teas, ciders and compotes restore thirst again.
 - Let's Do: Farm & Charm 1.1.30 and later, on Fabric and NeoForge 1.21.1: the Water Trough gives Murky

@@ -38,7 +38,7 @@ public final class HealthRegen {
     public static boolean blocksFoodHeal(Player player) {
         ThirstConfig config = ThirstConfig.get();
         ThirstData data = ThirstManager.get(player);
-        if (config.dehydrationHaltsHealthRegen && data.enabled()
+        if (config.dehydrationHaltsHealthRegen && ThirstManager.hasThirst(player)
                 && data.thirst() * 100 < ThirstData.MAX * config.foodHealMinThirstPercent) {
             return true;
         }

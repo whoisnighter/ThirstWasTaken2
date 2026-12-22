@@ -122,6 +122,8 @@
   "thirstwastaken2.config.food_heal_min_thirst_percent.tooltip": "Thanh khát phải đầy ít nhất bao nhiêu để thức ăn hồi máu.",
   "thirstwastaken2.config.quenched_heal_min_food_percent": "Hồi bằng giải khát: đói tối thiểu",
   "thirstwastaken2.config.quenched_heal_min_food_percent.tooltip": "Thanh đói phải đầy ít nhất bao nhiêu để giải khát hồi máu.",
+  "thirstwastaken2.config.vampires_never_thirst": "Ma cà rồng không khát",
+  "thirstwastaken2.config.vampires_never_thirst.tooltip": "Khi có Vampirism, ma cà rồng không bị khát và không có thanh khát.",
   "thirstwastaken2.config.cold_sweat_climate": "Khí hậu Cold Sweat",
   "thirstwastaken2.config.cold_sweat_climate.tooltip": "Khi có Cold Sweat, độ khát giảm theo nhiệt độ mà Cold Sweat đo quanh bạn, tính cả lò sưởi và bóng râm, thay vì nhiệt độ của quần xã.",
   "thirstwastaken2.config.serene_seasons_climate": "Khí hậu Serene Seasons",

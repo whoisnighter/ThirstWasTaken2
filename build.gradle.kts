@@ -580,6 +580,16 @@ dependencies {
         optionalRunMods.include(names)
     }
 
+    findProperty("deps.travelers_backpack")?.let { travelersBackpack ->
+        // Mixed into, so it has to be a remapped mod rather than a plain library, as Bountiful Fares is.
+        "modCompileOnly"("maven.modrinth:travelersbackpack:$travelersBackpack") { isTransitive = false }
+        // Off in runClient by default. It needs Cardinal Components' base and entity modules, which are not on
+        // the Modrinth Maven under one coordinate: put that jar in run/1.21.1/mods to work on it.
+        val names = listOf("travelersbackpack", "travelers-backpack")
+        // runClientMod(names, "maven.modrinth:travelersbackpack:$travelersBackpack") { isTransitive = false }
+        optionalRunMods.include(names)
+    }
+
     if (cookingForBlockheads != null) {
         // Mixed into, so it has to be a remapped mod rather than a plain library, as Bountiful Fares is.
         "modCompileOnly"("maven.modrinth:cooking-for-blockheads:$cookingForBlockheads") { isTransitive = false }

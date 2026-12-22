@@ -27,6 +27,7 @@ Every setting at its default. The long lists are cut short here; see
   "dehydrationHaltsHealthRegen": true,
   "foodHealMinThirstPercent": 50,
   "quenchedHealMinFoodPercent": 50,
+  "vampiresNeverThirst": true,
   "coldSweatClimate": true,
   "sereneSeasonsClimate": true,
   "seasonDrainSpring": 1.0,
@@ -138,6 +139,11 @@ Default `50`, from `0` to `100`. How full the thirst bar has to be for food to h
 
 Default `50`, from `0` to `100`. How full the food bar has to be for quenched to heal. It replaces
 `quenchedHealMinFood`, which counted half shanks.
+
+### vampiresNeverThirst
+
+Default `true`. With Vampirism, vampires have no thirst and no thirst bar. See
+[Vampirism](/docs/integrations/vampirism).
 
 ### coldSweatClimate
 

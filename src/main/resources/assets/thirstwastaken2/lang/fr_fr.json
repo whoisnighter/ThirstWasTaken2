@@ -122,6 +122,8 @@
   "thirstwastaken2.config.food_heal_min_thirst_percent.tooltip": "À quel point la barre de soif doit être pleine pour que la nourriture soigne.",
   "thirstwastaken2.config.quenched_heal_min_food_percent": "Soin désaltération : faim min.",
   "thirstwastaken2.config.quenched_heal_min_food_percent.tooltip": "À quel point la barre de faim doit être pleine pour que la désaltération soigne.",
+  "thirstwastaken2.config.vampires_never_thirst": "Vampires sans soif",
+  "thirstwastaken2.config.vampires_never_thirst.tooltip": "Avec Vampirism, les vampires n'ont ni soif ni barre de soif.",
   "thirstwastaken2.config.cold_sweat_climate": "Climat de Cold Sweat",
   "thirstwastaken2.config.cold_sweat_climate.tooltip": "Avec Cold Sweat, la soif suit la température qu'il mesure autour de vous, foyers et ombre compris, au lieu de celle du biome.",
   "thirstwastaken2.config.serene_seasons_climate": "Climat de Serene Seasons",

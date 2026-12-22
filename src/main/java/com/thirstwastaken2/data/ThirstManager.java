@@ -37,6 +37,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 
+import java.util.function.Predicate;
 import java.util.function.ToDoubleFunction;
 
 public final class ThirstManager {
@@ -113,11 +114,26 @@ public final class ThirstManager {
     private static ToDoubleFunction<Player> climateTemperature;
     /** The season's part in the climate, or null without a seasons mod. Serene Seasons' sets it at init. */
     private static SeasonalClimate seasonalClimate;
+    /** Who never gets thirsty, or null without a mod that has such players. Vampirism's sets it at init. */
+    private static Predicate<Player> thirstless;
 
     private ThirstManager() { }
 
     public static ThirstData get(Player player) {
         return ThirstData.STORAGE.get(player);
+    }
+
+    /**
+     * Whether {@code player} has thirst at all: {@code /thirst enable} has not turned it off, and the player
+     * is not one an integration exempts, a vampire. Asked live rather than written to {@link ThirstData}, so
+     * a cured vampire is thirsty again with nothing to undo. Works on the client for its own player.
+     */
+    public static boolean hasThirst(Player player) {
+        return hasThirst(player, get(player));
+    }
+
+    private static boolean hasThirst(Player player, ThirstData data) {
+        return data.enabled() && (thirstless == null || !ThirstConfig.get().vampiresNeverThirst || !thirstless.test(player));
     }
 
     public static void set(Player player, ThirstData data) {
@@ -128,7 +144,7 @@ public final class ThirstManager {
     public static void addExhaustion(Player player, float amount) {
         if (!drains(player, amount)) return;
         ThirstData data = get(player);
-        if (!data.enabled()) return;
+        if (!hasThirst(player, data)) return;
         set(player, data.addExhaustion(amount * exhaustionModifier(player)));
     }
 
@@ -159,7 +175,7 @@ public final class ThirstManager {
     public static boolean allowsSprinting(Player player) {
         if (!ThirstConfig.get().preventSprintingWhenThirsty) return true;
         ThirstData data = get(player);
-        return !data.enabled() || data.thirst() > SPRINT_THIRST_THRESHOLD;
+        return !hasThirst(player, data) || data.thirst() > SPRINT_THIRST_THRESHOLD;
     }
 
     /**
@@ -171,7 +187,7 @@ public final class ThirstManager {
     @Deprecated
     public static boolean canDrinkWater(Player player) {
         ThirstData data = get(player);
-        return !data.enabled() || player.getAbilities().invulnerable || data.thirst() < ThirstData.MAX;
+        return !hasThirst(player, data) || player.getAbilities().invulnerable || data.thirst() < ThirstData.MAX;
     }
 
     /**
@@ -183,7 +199,7 @@ public final class ThirstManager {
      */
     public static boolean canDrinkWater(Player player, ItemStack stack) {
         ThirstData data = get(player);
-        if (!data.enabled() || player.getAbilities().invulnerable || data.thirst() < ThirstData.MAX) return true;
+        if (!hasThirst(player, data) || player.getAbilities().invulnerable || data.thirst() < ThirstData.MAX) return true;
         return data.quenched() < ThirstData.MAX && WaterPurity.isWaterContainer(stack)
                 && WaterPurity.quality(stack) instanceof WaterQuality.Fresh fresh && fresh.purity() >= WaterPurity.BOILED;
     }
@@ -234,7 +250,7 @@ public final class ThirstManager {
         tracker.unsynced = 0.0F;
 
         ThirstData data = get(player);
-        if (!data.enabled() || player.getAbilities().invulnerable) return;
+        if (!hasThirst(player, data) || player.getAbilities().invulnerable) return;
 
         UpsetStomach.Step cramp = UpsetStomach.step(player, tracker.crampCountdown);
         tracker.crampCountdown = cramp.countdown();
@@ -346,7 +362,7 @@ public final class ThirstManager {
         BlockPos pos = hit.getBlockPos();
         BlockState state = level.getBlockState(pos);
         if (!state.is(Blocks.WATER_CAULDRON) || !ThirstConfig.get().canDrinkByHand
-                || player.getAbilities().invulnerable || !get(player).enabled()
+                || player.getAbilities().invulnerable || !hasThirst(player)
                 || !player.getItemInHand(hand).isEmpty()) {
             return InteractionResult.PASS;
         }
@@ -391,7 +407,7 @@ public final class ThirstManager {
         ThirstConfig config = ThirstConfig.get();
         ThirstData data = get(player);
         if (!config.canDrinkByHand || !player.isCrouching() || player.getAbilities().invulnerable
-                || !data.enabled() || data.thirst() >= ThirstData.MAX) {
+                || !hasThirst(player, data) || data.thirst() >= ThirstData.MAX) {
             return null;
         }
         if (!player.getItemInHand(hand).isEmpty()) return null;
@@ -461,6 +477,14 @@ public final class ThirstManager {
      */
     public static void setClimateTemperature(ToDoubleFunction<Player> source) {
         climateTemperature = source;
+    }
+
+    /**
+     * Sets who never gets thirsty while {@code vampiresNeverThirst} is on, for an integration with such
+     * players. Asked on both sides, every tick on the server. Called once, at init.
+     */
+    public static void setThirstless(Predicate<Player> players) {
+        thirstless = players;
     }
 
     /**

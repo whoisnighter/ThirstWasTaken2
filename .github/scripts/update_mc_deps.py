@@ -263,6 +263,9 @@ MODRINTH_DEPS = [
     # number between their Fabric, NeoForge and Forge uploads, so both are pinned by id.
     ModrinthDep("cooking_for_blockheads", "cooking-for-blockheads", by_id=True),
     ModrinthDep("balm", "balm", by_id=True, **NO_PAGE),
+    ModrinthDep("vampirism", "vampirism", by_id=True),
+    ModrinthDep("factionapi", "factionapi", by_id=True, **NO_PAGE),
+    ModrinthDep("travelers_backpack", "travelersbackpack", by_id=True),
     # Not here: `croptopia` and `epherolib`, which are on CurseForge alone and pinned by CurseForge file
     # id, resolved through CurseMaven. Nothing here can read CurseForge, so they are bumped by hand.
 ]

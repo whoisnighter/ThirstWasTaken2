@@ -69,6 +69,12 @@ drain for free. It was a `@Redirect` until issue #66: Hexalia before 1.3.8.2 red
 for its Bloodlust, and two redirects of one call crash at load. A wrap chains with another mod's wrap
 or redirect, so never turn it back into one.
 
+It applies at priority 1100 with `require = 0`: Self-Sustainable's mixin overwrites the whole of
+`FoodData.tick` with one that never heals (issue #75). At the same priority Mixin refuses to inject into
+the merged method, and with a required injection the missing `heal` crashes the game. Its own healing
+goes through `Player`, so nothing here blocks it. `HealthRegenGameTest` is what proves both wraps still
+find vanilla's heals, since a miss no longer fails the launch.
+
 `@Unique` fields on an item mixin live on the shared item singleton, not per stack. `FillCapture`
 therefore uses `ThreadLocal`: integrated-client prediction and the server may call the same item
 singleton from different threads. Values are removed at HEAD and immediately after stamping; do not

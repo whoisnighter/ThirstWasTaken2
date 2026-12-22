@@ -494,6 +494,32 @@ val integrations: List<Integration> = listOf(
         mixinConfig = "thirstwastaken2.cookingforblockheads.mixins.json",
         neoForgeDependencies = listOf("cookingforblockheads"),
     ),
+    // NeoForge 1.21.1 and 26.1, and Forge 1.20.1, the builds Vampirism has. No mixins: it answers whether a
+    // player is a vampire, and the entrypoint hands that to the drain. See src/main/vampirism/AGENTS.md.
+    Integration(
+        dir = "vampirism",
+        depsKey = "deps.vampirism",
+        loaders = setOf(Loader.NEOFORGE, Loader.FORGE),
+        neoForgeDependencies = listOf("vampirism"),
+    ),
+    // Traveler's Backpack on NeoForge 1.21.1: its hose and tanks keep the grade of the water. Fabric has its
+    // own directory below, since both name the loader's fluid API. See src/main/travelersbackpack/AGENTS.md.
+    Integration(
+        dir = "travelersbackpack",
+        depsKey = "deps.travelers_backpack",
+        loaders = setOf(Loader.NEOFORGE),
+        mixinConfig = "thirstwastaken2.travelersbackpack.mixins.json",
+        neoForgeDependencies = listOf("travelersbackpack"),
+    ),
+    Integration(
+        dir = "travelersbackpackfabric",
+        depsKey = "deps.travelers_backpack",
+        loaders = setOf(Loader.FABRIC),
+        mixinConfig = "thirstwastaken2.travelersbackpackfabric.mixins.json",
+        fabricEntrypoints = mapOf(
+            "thirstwastaken2:integration" to listOf("com.thirstwastaken2.travelersbackpackfabric.TravelersBackpackEntrypoint"),
+        ),
+    ),
 )
 
 /**

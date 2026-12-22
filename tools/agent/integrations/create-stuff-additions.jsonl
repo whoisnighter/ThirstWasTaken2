@@ -1,0 +1,49 @@
+// A Spout keeps filling Create Stuff 'N Additions' tank and jetpack past the first bucket (issue #78), on
+// NeoForge 1.21.1. Each "readN_M" shows the item on the Depot after one more bucket of Clean water, and the
+// fluid amount in its custom_data has to grow until the item is full.
+//
+// Needs Create (its runClientMod line) and the Stuff 'N Additions jar in run/1.21.1-neoforge/mods.
+//
+//     python tools/agent/new_world.py 1.21.1-neoforge StuffAgent
+//     ./gradlew ":1.21.1-neoforge:runClient" -Pagent=tools/agent/integrations/create-stuff-additions.jsonl -Pquickplay=StuffAgent
+
+{"id": "load", "command": "wait_until", "args": {"condition": "world_ready", "maxTicks": 2400}}
+{"id": "float", "command": "server.command", "args": {"command": "effect give @p minecraft:resistance 600 4 true"}}
+{"id": "survival", "command": "server.command", "args": {"command": "gamemode survival @p"}}
+{"id": "normal", "command": "server.command", "args": {"command": "difficulty easy"}}
+{"id": "noMobs", "command": "server.command", "args": {"command": "gamerule doMobSpawning false"}}
+{"id": "air", "command": "server.command", "args": {"command": "fill -8 199 -8 12 208 12 minecraft:air"}}
+{"id": "floor", "command": "server.command", "args": {"command": "fill -8 199 -8 12 201 12 minecraft:stone"}}
+{"id": "up", "command": "server.command", "args": {"command": "tp @p 2.5 202 5.5 180 10"}}
+{"id": "depot0", "command": "server.command", "args": {"command": "setblock 0 202 0 create:depot"}}
+{"id": "spout0", "command": "server.command", "args": {"command": "setblock 0 204 0 create:spout"}}
+{"id": "placed0", "command": "wait", "args": {"ticks": 10}}
+{"id": "drop0", "command": "server.command", "args": {"command": "summon item 0.5 203.2 0.5 {Item:{id:\"create_sa:small_filling_tank\",count:1}}"}}
+{"id": "fill0_0", "command": "server.command", "args": {"command": "data merge block 0 204 0 {Tanks:[{TankContent:{Fluid:{id:\"minecraft:water\",amount:1000,components:{\"thirstwastaken2:water_purity\":2}}}}]}"}}
+{"id": "pour0_0", "command": "wait", "args": {"ticks": 70}}
+{"id": "read0_0", "command": "server.command", "args": {"command": "data get block 0 202 0 HeldItem.Item"}}
+{"id": "fill0_1", "command": "server.command", "args": {"command": "data merge block 0 204 0 {Tanks:[{TankContent:{Fluid:{id:\"minecraft:water\",amount:1000,components:{\"thirstwastaken2:water_purity\":2}}}}]}"}}
+{"id": "pour0_1", "command": "wait", "args": {"ticks": 70}}
+{"id": "read0_1", "command": "server.command", "args": {"command": "data get block 0 202 0 HeldItem.Item"}}
+{"id": "fill0_2", "command": "server.command", "args": {"command": "data merge block 0 204 0 {Tanks:[{TankContent:{Fluid:{id:\"minecraft:water\",amount:1000,components:{\"thirstwastaken2:water_purity\":2}}}}]}"}}
+{"id": "pour0_2", "command": "wait", "args": {"ticks": 70}}
+{"id": "read0_2", "command": "server.command", "args": {"command": "data get block 0 202 0 HeldItem.Item"}}
+{"id": "fill0_3", "command": "server.command", "args": {"command": "data merge block 0 204 0 {Tanks:[{TankContent:{Fluid:{id:\"minecraft:water\",amount:1000,components:{\"thirstwastaken2:water_purity\":2}}}}]}"}}
+{"id": "pour0_3", "command": "wait", "args": {"ticks": 70}}
+{"id": "read0_3", "command": "server.command", "args": {"command": "data get block 0 202 0 HeldItem.Item"}}
+{"id": "depot1", "command": "server.command", "args": {"command": "setblock 4 202 0 create:depot"}}
+{"id": "spout1", "command": "server.command", "args": {"command": "setblock 4 204 0 create:spout"}}
+{"id": "placed1", "command": "wait", "args": {"ticks": 10}}
+{"id": "drop1", "command": "server.command", "args": {"command": "summon item 4.5 203.2 0.5 {Item:{id:\"create_sa:brass_jetpack_chestplate\",count:1}}"}}
+{"id": "fill1_0", "command": "server.command", "args": {"command": "data merge block 4 204 0 {Tanks:[{TankContent:{Fluid:{id:\"minecraft:water\",amount:1000,components:{\"thirstwastaken2:water_purity\":2}}}}]}"}}
+{"id": "pour1_0", "command": "wait", "args": {"ticks": 70}}
+{"id": "read1_0", "command": "server.command", "args": {"command": "data get block 4 202 0 HeldItem.Item"}}
+{"id": "fill1_1", "command": "server.command", "args": {"command": "data merge block 4 204 0 {Tanks:[{TankContent:{Fluid:{id:\"minecraft:water\",amount:1000,components:{\"thirstwastaken2:water_purity\":2}}}}]}"}}
+{"id": "pour1_1", "command": "wait", "args": {"ticks": 70}}
+{"id": "read1_1", "command": "server.command", "args": {"command": "data get block 4 202 0 HeldItem.Item"}}
+{"id": "fill1_2", "command": "server.command", "args": {"command": "data merge block 4 204 0 {Tanks:[{TankContent:{Fluid:{id:\"minecraft:water\",amount:1000,components:{\"thirstwastaken2:water_purity\":2}}}}]}"}}
+{"id": "pour1_2", "command": "wait", "args": {"ticks": 70}}
+{"id": "read1_2", "command": "server.command", "args": {"command": "data get block 4 202 0 HeldItem.Item"}}
+{"id": "fill1_3", "command": "server.command", "args": {"command": "data merge block 4 204 0 {Tanks:[{TankContent:{Fluid:{id:\"minecraft:water\",amount:1000,components:{\"thirstwastaken2:water_purity\":2}}}}]}"}}
+{"id": "pour1_3", "command": "wait", "args": {"ticks": 70}}
+{"id": "read1_3", "command": "server.command", "args": {"command": "data get block 4 202 0 HeldItem.Item"}}

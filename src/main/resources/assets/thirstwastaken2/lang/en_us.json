@@ -122,6 +122,8 @@
   "thirstwastaken2.config.food_heal_min_thirst_percent.tooltip": "How full the thirst bar has to be for food to heal you.",
   "thirstwastaken2.config.quenched_heal_min_food_percent": "Quenched Heal: Min Food",
   "thirstwastaken2.config.quenched_heal_min_food_percent.tooltip": "How full the food bar has to be for quenched to heal you.",
+  "thirstwastaken2.config.vampires_never_thirst": "Vampires Never Thirst",
+  "thirstwastaken2.config.vampires_never_thirst.tooltip": "With Vampirism installed, vampires have no thirst and no thirst bar.",
   "thirstwastaken2.config.cold_sweat_climate": "Cold Sweat Climate",
   "thirstwastaken2.config.cold_sweat_climate.tooltip": "With Cold Sweat installed, thirst drains by the temperature it measures around you, hearths and shade included, instead of the biome's.",
   "thirstwastaken2.config.serene_seasons_climate": "Serene Seasons Climate",

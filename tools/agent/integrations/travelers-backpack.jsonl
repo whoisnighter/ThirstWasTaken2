@@ -1,0 +1,120 @@
+// Water grades through Traveler's Backpack (src/main/travelersbackpack and its Fabric twin, issue #70), on both
+// 1.21.1 nodes: a bucket and a bottle through the tank slots, the Hose on a swamp, on the sea, on cauldrons,
+// and drinking through it. The "...Read" lines print the worn backpack, tanks under "fluids"; the others are
+// checked by --verify.
+//
+// NeoForge: uncomment its runClientMod line. Fabric: put its jar and Cardinal Components API's in
+// run/1.21.1/mods. The screen is clicked at GUI positions, for a 2048 x 1191 window at GUI scale 4.
+//
+//     python tools/agent/new_world.py 1.21.1-neoforge BackpackAgent
+//     ./gradlew ":1.21.1-neoforge:runClient" -Pagent=tools/agent/integrations/travelers-backpack.jsonl -Pquickplay=BackpackAgent
+
+{"id": "load", "command": "wait_until", "args": {"condition": "world_ready", "maxTicks": 2400}}
+{"id": "float", "command": "server.command", "args": {"command": "effect give @p minecraft:resistance 600 4 true"}}
+{"id": "survival", "command": "server.command", "args": {"command": "gamemode survival @p"}}
+{"id": "normal", "command": "server.command", "args": {"command": "difficulty easy"}}
+{"id": "noMobs", "command": "server.command", "args": {"command": "gamerule doMobSpawning false"}}
+{"id": "air", "command": "server.command", "args": {"command": "fill -8 199 -8 12 208 12 minecraft:air"}}
+{"id": "floor", "command": "server.command", "args": {"command": "fill -8 199 -8 12 201 12 minecraft:stone"}}
+// Three pools in a swamp and an ocean, a cauldron of Pure water and an empty one.
+{"id": "swamp", "command": "server.command", "args": {"command": "fillbiome -8 196 -8 3 208 12 minecraft:swamp"}}
+{"id": "ocean", "command": "server.command", "args": {"command": "fillbiome 4 196 -8 12 208 12 minecraft:ocean"}}
+{"id": "poolA", "command": "server.command", "args": {"command": "fill -2 201 -4 1 201 -2 minecraft:water"}}
+{"id": "poolB", "command": "server.command", "args": {"command": "fill 6 201 -4 9 201 -2 minecraft:water"}}
+{"id": "caulA", "command": "server.command", "args": {"command": "setblock -6 202 0 minecraft:water_cauldron[level=3,purity=4]"}}
+{"id": "caulB", "command": "server.command", "args": {"command": "setblock -6 202 4 minecraft:cauldron"}}
+{"id": "atA", "command": "server.command", "args": {"command": "tp @p -0.5 202 0.5 180 38"}}
+{"id": "clear", "command": "server.command", "args": {"command": "clear @p"}}
+{"id": "pack", "command": "server.command", "args": {"command": "item replace entity @p weapon.mainhand with travelersbackpack:standard[travelersbackpack:upgrades=[{slot:0,item:{id:\"travelersbackpack:tanks_upgrade\",count:1}}]]"}}
+{"id": "packed", "command": "wait", "args": {"ticks": 20}}
+{"id": "murky", "command": "server.command", "args": {"command": "item replace entity @p container.9 with minecraft:water_bucket[thirstwastaken2:water_purity=1,thirstwastaken2:water_salty=false]"}}
+{"id": "dirtyBottle", "command": "server.command", "args": {"command": "item replace entity @p container.10 with minecraft:potion[minecraft:potion_contents={potion:\"minecraft:water\"},thirstwastaken2:water_purity=0,thirstwastaken2:water_salty=false]"}}
+{"id": "given", "command": "wait", "args": {"ticks": 10}}
+{"id": "openDown", "command": "client.key", "args": {"key": "use", "down": true}}
+{"id": "openHold", "command": "wait", "args": {"ticks": 3}}
+{"id": "openUp", "command": "client.key", "args": {"key": "use", "down": false}}
+{"id": "openDone", "command": "wait", "args": {"ticks": 20}}
+{"id": "openShot", "command": "client.capture", "args": {"name": "backpack"}}
+{"id": "openInfo", "command": "client.info"}
+{"id": "openSlots", "command": "client.slots"}
+// The tank's tab, then a Murky bucket through the left slots and a Dirty bottle through the right ones. The
+// slots are 67 in and 68 out for the left tank, 69 and 70 for the right.
+{"id": "openTab", "command": "client.click", "args": {"x": 375, "y": 106, "from": "corner"}}
+{"id": "tabbed", "command": "wait", "args": {"ticks": 10}}
+{"id": "tab", "command": "client.capture", "args": {"name": "tab"}}
+{"id": "b1", "command": "client.slot", "args": {"inventory": 9, "button": 0, "action": "pickup"}}
+{"id": "b2", "command": "client.slot", "args": {"slot": 67, "button": 0, "action": "pickup"}}
+{"id": "b2w", "command": "wait", "args": {"ticks": 5}}
+{"id": "poured", "command": "client.capture", "args": {"name": "poured"}}
+{"id": "pouredSlots", "command": "client.slots"}
+{"id": "pouredRead", "command": "server.command", "args": {"command": "data get entity @p SelectedItem"}}
+{"id": "b3", "command": "client.slot", "args": {"slot": 68, "button": 0, "action": "pickup"}}
+{"id": "b4", "command": "client.slot", "args": {"slot": 67, "button": 0, "action": "pickup"}}
+{"id": "b4w", "command": "wait", "args": {"ticks": 5}}
+{"id": "b5", "command": "client.slot", "args": {"slot": 68, "button": 0, "action": "pickup"}}
+{"id": "b6", "command": "client.slot", "args": {"inventory": 9, "button": 0, "action": "pickup"}}
+{"id": "b6w", "command": "wait", "args": {"ticks": 5}}
+{"id": "bucketCheck", "command": "server.command", "args": {"command": "execute if items entity @p container.9 minecraft:water_bucket[thirstwastaken2:water_purity=1]"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Test passed"}]}
+{"id": "p1", "command": "client.slot", "args": {"inventory": 10, "button": 0, "action": "pickup"}}
+{"id": "p2", "command": "client.slot", "args": {"slot": 69, "button": 0, "action": "pickup"}}
+{"id": "p2w", "command": "wait", "args": {"ticks": 5}}
+{"id": "p3", "command": "client.slot", "args": {"slot": 70, "button": 0, "action": "pickup"}}
+{"id": "p4", "command": "client.slot", "args": {"slot": 69, "button": 0, "action": "pickup"}}
+{"id": "p4w", "command": "wait", "args": {"ticks": 5}}
+{"id": "p5", "command": "client.slot", "args": {"slot": 70, "button": 0, "action": "pickup"}}
+{"id": "p6", "command": "client.slot", "args": {"inventory": 10, "button": 0, "action": "pickup"}}
+{"id": "p6w", "command": "wait", "args": {"ticks": 5}}
+{"id": "bottleRead", "command": "server.command", "args": {"command": "data get entity @p Inventory"}}
+{"id": "bottleCheck", "command": "server.command", "args": {"command": "execute if items entity @p container.10 minecraft:potion[thirstwastaken2:water_purity=0]"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Test passed"}]}
+{"id": "tanksEmpty", "command": "server.command", "args": {"command": "data get entity @p SelectedItem"}}
+// Put it on: the button under the grid.
+{"id": "equip", "command": "client.click", "args": {"x": 331, "y": 143, "from": "corner"}}
+{"id": "equipped", "command": "wait", "args": {"ticks": 20}}
+{"id": "close", "command": "client.screen", "args": {"open": "none"}}
+{"id": "wornRead", "command": "server.command", "args": {"command": "data get entity @p"}}
+// Hose, suck, left tank, swamp water.
+{"id": "hoseA", "command": "server.command", "args": {"command": "item replace entity @p weapon.mainhand with travelersbackpack:hose[travelersbackpack:hose_modes=[1,1]]"}}
+{"id": "hoseAw", "command": "wait", "args": {"ticks": 10}}
+{"id": "suckADown", "command": "client.key", "args": {"key": "use", "down": true}}
+{"id": "suckAHold", "command": "wait", "args": {"ticks": 3}}
+{"id": "suckAUp", "command": "client.key", "args": {"key": "use", "down": false}}
+{"id": "suckADone", "command": "wait", "args": {"ticks": 10}}
+{"id": "suckARead", "command": "server.command", "args": {"command": "data get entity @p"}}
+// Drink it: one bottle's worth.
+{"id": "hoseD", "command": "server.command", "args": {"command": "item replace entity @p weapon.mainhand with travelersbackpack:hose[travelersbackpack:hose_modes=[3,1]]"}}
+{"id": "hoseDw", "command": "wait", "args": {"ticks": 10}}
+{"id": "thirsty", "command": "server.command", "args": {"command": "thirst set @p 4 0"}}
+{"id": "drinkDown", "command": "client.key", "args": {"key": "use", "down": true}}
+{"id": "drinkHold", "command": "wait", "args": {"ticks": 45}}
+{"id": "drinkUp", "command": "client.key", "args": {"key": "use", "down": false}}
+{"id": "drinkDone", "command": "wait", "args": {"ticks": 10}}
+{"id": "drinkState", "command": "client.state", "expect": {"result.thirst": 10}}
+{"id": "drinkRead", "command": "server.command", "args": {"command": "data get entity @p"}}
+// Right tank from the Pure cauldron, then into the empty one.
+{"id": "atC", "command": "server.command", "args": {"command": "tp @p -5.5 202 2.0 180 35"}}
+{"id": "hoseC", "command": "server.command", "args": {"command": "item replace entity @p weapon.mainhand with travelersbackpack:hose[travelersbackpack:hose_modes=[1,2]]"}}
+{"id": "hoseCw", "command": "wait", "args": {"ticks": 10}}
+{"id": "suckCDown", "command": "client.key", "args": {"key": "use", "down": true}}
+{"id": "suckCHold", "command": "wait", "args": {"ticks": 3}}
+{"id": "suckCUp", "command": "client.key", "args": {"key": "use", "down": false}}
+{"id": "suckCDone", "command": "wait", "args": {"ticks": 10}}
+{"id": "suckCRead", "command": "server.command", "args": {"command": "data get entity @p"}}
+{"id": "caulAEmpty", "command": "server.command", "args": {"command": "execute if block -6 202 0 minecraft:cauldron"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Test passed"}]}
+{"id": "atC2", "command": "server.command", "args": {"command": "tp @p -5.5 202 2.8 0 35"}}
+{"id": "hoseP", "command": "server.command", "args": {"command": "item replace entity @p weapon.mainhand with travelersbackpack:hose[travelersbackpack:hose_modes=[2,2]]"}}
+{"id": "hosePw", "command": "wait", "args": {"ticks": 10}}
+{"id": "pourCDown", "command": "client.key", "args": {"key": "use", "down": true}}
+{"id": "pourCHold", "command": "wait", "args": {"ticks": 3}}
+{"id": "pourCUp", "command": "client.key", "args": {"key": "use", "down": false}}
+{"id": "pourCDone", "command": "wait", "args": {"ticks": 10}}
+{"id": "caulBPure", "command": "server.command", "args": {"command": "execute if block -6 202 4 minecraft:water_cauldron[level=3,purity=4]"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Test passed"}]}
+{"id": "pourCRead", "command": "server.command", "args": {"command": "data get entity @p"}}
+// Sea water into the right tank.
+{"id": "atB", "command": "server.command", "args": {"command": "tp @p 7.5 202 0.5 180 38"}}
+{"id": "hoseB", "command": "server.command", "args": {"command": "item replace entity @p weapon.mainhand with travelersbackpack:hose[travelersbackpack:hose_modes=[1,2]]"}}
+{"id": "hoseBw", "command": "wait", "args": {"ticks": 10}}
+{"id": "suckBDown", "command": "client.key", "args": {"key": "use", "down": true}}
+{"id": "suckBHold", "command": "wait", "args": {"ticks": 3}}
+{"id": "suckBUp", "command": "client.key", "args": {"key": "use", "down": false}}
+{"id": "suckBDone", "command": "wait", "args": {"ticks": 10}}
+{"id": "suckBRead", "command": "server.command", "args": {"command": "data get entity @p"}}

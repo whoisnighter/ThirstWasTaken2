@@ -1,0 +1,30 @@
+// Vampires have no thirst with Vampirism (src/main/vampirism, issue #77), on NeoForge 1.21.1.
+// A human's exhaustion of 4.5 spends a point of thirst; a vampire's does not, and the bar is gone; the
+// cured player has the bar back and drains again. --verify checks every line.
+//
+// Uncomment Vampirism's runClientMod line in build.neoforge.gradle.kts, or put its jar in the run's mods folder.
+//
+//     python tools/agent/new_world.py 1.21.1-neoforge VampireAgent
+//     ./gradlew ":1.21.1-neoforge:runClient" -Pagent=tools/agent/integrations/vampirism.jsonl -Pquickplay=VampireAgent
+
+{"id": "load", "command": "wait_until", "args": {"condition": "world_ready", "maxTicks": 2400}}
+{"id": "float", "command": "server.command", "args": {"command": "effect give @p minecraft:resistance 600 4 true"}}
+{"id": "survival", "command": "server.command", "args": {"command": "gamemode survival @p"}}
+{"id": "normal", "command": "server.command", "args": {"command": "difficulty easy"}}
+{"id": "noMobs", "command": "server.command", "args": {"command": "gamerule doMobSpawning false"}}
+{"id": "air", "command": "server.command", "args": {"command": "fill -8 199 -8 12 208 12 minecraft:air"}}
+{"id": "floor", "command": "server.command", "args": {"command": "fill -8 199 -8 12 201 12 minecraft:stone"}}
+{"id": "up", "command": "server.command", "args": {"command": "tp @p 0.5 202 0.5"}}
+{"id": "human", "command": "server.command", "args": {"command": "vampirism level none @p"}}
+{"id": "humanSet", "command": "server.thirst.set", "args": {"player": "Dev", "thirst": 10, "quenched": 0, "exhaustion": 4.5, "enabled": true}}
+{"id": "humanTick", "command": "wait", "args": {"ticks": 20}}
+{"id": "humanState", "command": "client.state", "expect": {"result.thirst": 9, "result.barShouldRender": true}}
+{"id": "bite", "command": "server.command", "args": {"command": "vampirism level vampirism:vampire 1 @p"}}
+{"id": "vampireSet", "command": "server.thirst.set", "args": {"player": "Dev", "thirst": 10, "quenched": 0, "exhaustion": 4.5, "enabled": true}}
+{"id": "vampireTick", "command": "wait", "args": {"ticks": 20}}
+{"id": "vampireState", "command": "client.state", "expect": {"result.thirst": 10, "result.barShouldRender": false}}
+{"id": "vampireShot", "command": "client.capture", "args": {"name": "vampire"}}
+{"id": "cure", "command": "server.command", "args": {"command": "vampirism level none @p"}}
+{"id": "curedTick", "command": "wait", "args": {"ticks": 20}}
+{"id": "curedState", "command": "client.state", "expect": {"result.thirst": 9, "result.barShouldRender": true}}
+{"id": "curedShot", "command": "client.capture", "args": {"name": "cured"}}

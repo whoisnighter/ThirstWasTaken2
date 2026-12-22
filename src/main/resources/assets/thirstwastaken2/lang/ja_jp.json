@@ -122,6 +122,8 @@
   "thirstwastaken2.config.food_heal_min_thirst_percent.tooltip": "食べ物で回復するのに必要な渇きゲージの割合です。",
   "thirstwastaken2.config.quenched_heal_min_food_percent": "潤い回復の最低空腹",
   "thirstwastaken2.config.quenched_heal_min_food_percent.tooltip": "潤いで回復するのに必要な空腹ゲージの割合です。",
+  "thirstwastaken2.config.vampires_never_thirst": "吸血鬼は渇かない",
+  "thirstwastaken2.config.vampires_never_thirst.tooltip": "Vampirism導入時、吸血鬼は喉が渇かず、渇きバーも表示されません。",
   "thirstwastaken2.config.cold_sweat_climate": "Cold Sweatの気候",
   "thirstwastaken2.config.cold_sweat_climate.tooltip": "Cold Sweat導入時、バイオームの代わりにCold Sweatが周囲で測る温度(暖炉や日陰を含む)で渇きが減ります。",
   "thirstwastaken2.config.serene_seasons_climate": "Serene Seasonsの季節",

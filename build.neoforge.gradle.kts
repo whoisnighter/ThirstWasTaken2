@@ -321,6 +321,28 @@ dependencies {
         optionalRunMods.include(listOf("immersiveengineering"))
     }
 
+    // Vampirism, on the nodes that set it: src/main/vampirism asks its Helper who is a vampire. Off in runClient
+    // by default, since it adds biomes and villages. Uncomment the lines below to work on it.
+    findProperty("deps.vampirism")?.let {
+        compileOnly("maven.modrinth:vampirism:$it") { isTransitive = false }
+        // From 26.1 it needs FactionAPI, whose types its Helper names.
+        val factionApi = (findProperty("deps.factionapi") as String?)?.let { id -> "maven.modrinth:factionapi:$id" }
+        if (factionApi != null) compileOnly(factionApi) { isTransitive = false }
+        // runClientMod(listOf("vampirism"), "maven.modrinth:vampirism:$it") { isTransitive = false }
+        // if (factionApi != null) runClientMod(listOf("vampirism"), factionApi) { isTransitive = false }
+        // Keeps `-PwithoutOptional=vampirism` in the agent scripts a known name while the lines above are off.
+        optionalRunMods.include(listOf("vampirism"))
+    }
+
+    // Traveler's Backpack, on the node that sets it. src/main/travelersbackpack listens to its hose events and
+    // mixes into its tanks. Off in runClient by default. Uncomment the line below to work on it.
+    findProperty("deps.travelers_backpack")?.let {
+        val names = listOf("travelersbackpack", "travelers-backpack")
+        compileOnly("maven.modrinth:travelersbackpack:$it") { isTransitive = false }
+        // runClientMod(names, "maven.modrinth:travelersbackpack:$it") { isTransitive = false }
+        optionalRunMods.include(names)
+    }
+
     // Little Logistics, on the node that sets it. src/main/littlelogistics's mixins name its Fluid Tank Car
     // and Fluid Barge, so they compile against it. Off in runClient by default, like the other mods worked
     // on one at a time; its Ponder and Flywheel are nested in its jar. Uncomment the line below to work on it.

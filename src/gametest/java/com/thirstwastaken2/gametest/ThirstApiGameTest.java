@@ -464,6 +464,30 @@ public final class ThirstApiGameTest {
         helper.succeed();
     }
 
+    /** Tavern's addons are never installed here either; see the Kaleidoscope Cookery test above. */
+    @GameTest
+    public void tavernAddonValuesAreMergedIntoAnOlderConfig(GameTestHelper helper) {
+        String wine = "kaleidoscope_world_liquor:lafite_1982";
+        String spirit = "kaleidoscope_dim_wine:chorus_cognac";
+        String juice = "kaleidoscope_dim_wine:dreamfruit_juice_bucket";
+        String fruit = "kaleidoscope_dim_wine:dreamfruit";
+        TestFixtures.withConfig(config -> {
+            config.drinks.remove(wine);
+            config.drinks.remove(juice);
+            config.foods.remove(fruit);
+            // A player's own value, which merging must leave alone.
+            config.drinks.put(spirit, new int[]{1, 1});
+        }, () -> {
+            ThirstConfig config = ThirstConfig.get();
+            TestFixtures.check(helper, Arrays.equals(config.drinks.get(wine), new int[]{3, 1}), wine + " should be merged as a wine");
+            TestFixtures.check(helper, Arrays.equals(config.drinks.get(juice), new int[]{6, 4}), juice + " should be merged as a juice");
+            TestFixtures.check(helper, Arrays.equals(config.foods.get(fruit), new int[]{2, 0}), fruit + " should be merged as a fruit");
+            TestFixtures.check(helper, Arrays.equals(config.drinks.get(spirit), new int[]{1, 1}), "merging should not touch a value already there");
+        });
+        TestFixtures.check(helper, Arrays.equals(new ThirstConfig().drinks.get(spirit), new int[]{0, 0}), spirit + " should be a spirit's 0, 0");
+        helper.succeed();
+    }
+
     /**
      * Miner's Delight is never installed here either; see the Kaleidoscope Cookery test above. Its two
      * builds have two mod ids, and every value is listed under both.

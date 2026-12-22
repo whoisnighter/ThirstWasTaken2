@@ -40,6 +40,10 @@ enum ConfigCategory {
                             config -> config.foodHealMinThirstPercent, (config, value) -> config.foodHealMinThirstPercent = value),
                     ConfigEntry.number("quenched_heal_min_food_percent", 0, 100, ConfigEntry::wholePercent,
                             config -> config.quenchedHealMinFoodPercent, (config, value) -> config.quenchedHealMinFoodPercent = value),
+                    // Only Vampirism has vampires, so without it the switch is left off the page.
+                    ConfigEntry.toggle("vampires_never_thirst",
+                            config -> config.vampiresNeverThirst, (config, value) -> config.vampiresNeverThirst = value)
+                            .requires("vampirism"),
                     // Only Cold Sweat measures the temperature this reads, so without it the switch is left off the page.
                     ConfigEntry.toggle("cold_sweat_climate",
                             config -> config.coldSweatClimate, (config, value) -> config.coldSweatClimate = value)

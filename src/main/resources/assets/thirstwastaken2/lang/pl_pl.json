@@ -122,6 +122,8 @@
   "thirstwastaken2.config.food_heal_min_thirst_percent.tooltip": "Jak pełny musi być pasek pragnienia, by jedzenie leczyło.",
   "thirstwastaken2.config.quenched_heal_min_food_percent": "Leczenie z ugaszenia: min. głód",
   "thirstwastaken2.config.quenched_heal_min_food_percent.tooltip": "Jak pełny musi być pasek głodu, by ugaszenie leczyło.",
+  "thirstwastaken2.config.vampires_never_thirst": "Wampiry bez pragnienia",
+  "thirstwastaken2.config.vampires_never_thirst.tooltip": "Z Vampirism wampiry nie odczuwają pragnienia i nie mają jego paska.",
   "thirstwastaken2.config.cold_sweat_climate": "Klimat Cold Sweat",
   "thirstwastaken2.config.cold_sweat_climate.tooltip": "Z Cold Sweat pragnienie spada według temperatury, którą mierzy wokół ciebie, z paleniskami i cieniem, zamiast temperatury biomu.",
   "thirstwastaken2.config.serene_seasons_climate": "Klimat Serene Seasons",

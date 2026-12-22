@@ -120,7 +120,7 @@ public final class ThirstApi {
      * operator turned it off for them with {@code /thirst enable}.
      */
     public static boolean isEnabled(Player player) {
-        return ThirstManager.get(player).enabled() && !player.getAbilities().invulnerable;
+        return ThirstManager.hasThirst(player) && !player.getAbilities().invulnerable;
     }
 
     /**

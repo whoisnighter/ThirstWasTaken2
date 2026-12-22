@@ -55,6 +55,8 @@ public final class ThirstConfig {
      * thirst bar, no saturation left, since saturation heals first, and no Upset Stomach.
      */
     public int quenchedHealMinFoodPercent = 50;
+    /** With Vampirism installed, a vampire has no thirst and no thirst bar. Does nothing without it. */
+    public boolean vampiresNeverThirst = true;
     /**
      * With Cold Sweat installed, the drain follows the temperature it measures around the player in
      * place of the biome's. Does nothing without it.
