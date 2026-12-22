@@ -128,15 +128,18 @@ final class OtherModItemValues {
      * milk. Fermented drinks are safe whatever water went into the vessel, as tea is; sea water ferments
      * nothing (see {@code src/main/bountifulfares}). The maple mead is registered under No Man's Land's
      * namespace, and only with it. The water cup is plain water and restores {@link com.thirstwastaken2.config.ThirstConfig#plainWaterValue}; its
-     * entry only lets the item be found, as {@code minecraft:potion}'s does.
+     * entry only lets the item be found, as {@code minecraft:potion}'s does. From 3.1.0 the teas, ciders and
+     * compotes are registered as cups, where they were bottles and jars; both names are listed.
      */
     static void bountifulFaresDrinks(Map<String, int[]> drinks) {
         String mod = "bountifulfares:";
         putMissing(drinks, 6, 4, mod + "water_cup");
         for (String tea : new String[]{"green", "black", "chamomile", "honeysuckle", "bellflower", "torchflower"}) {
-            putMissing(drinks, 6, 4, mod + tea + "_tea_bottle");
+            putMissing(drinks, 6, 4, mod + tea + "_tea_cup", mod + tea + "_tea_bottle");
         }
-        putMissing(drinks, 6, 4, mod + "apple_cider_jar", mod + "hoary_cider_jar", mod + "plum_cider_jar");
+        for (String cider : new String[]{"apple", "hoary", "plum"}) {
+            putMissing(drinks, 6, 4, mod + cider + "_cider_cup", mod + cider + "_cider_jar");
+        }
         putMissing(drinks, 5, 2, mod + "mead_bottle", "nomansland:maple_mead_bottle");
         putMissing(drinks, 3, 1, mod + "elderberry_wine_bottle", mod + "lapisberry_wine_bottle");
         putMissing(drinks, 4, 0, mod + "coconut_milk_bottle");
@@ -172,7 +175,7 @@ final class OtherModItemValues {
         }
         putMissing(foods, 2, 0, mod + "sea_salad");
         for (String fruit : new String[]{"apple", "hoary", "lemon", "orange", "plum"}) {
-            putMissing(foods, 3, 2, mod + fruit + "_compote_jar");
+            putMissing(foods, 3, 2, mod + fruit + "_compote_cup", mod + fruit + "_compote_jar");
         }
         putMissing(foods, 2, 0, mod + "orange", mod + "lemon", mod + "plum", mod + "hoary_apple", mod + "passion_fruit", mod + "spongekin_slice");
         putMissing(foods, 1, 0, mod + "elderberries", mod + "lapisberries");

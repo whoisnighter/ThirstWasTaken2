@@ -8,7 +8,7 @@ Delights' vat brew nothing from it. The plan and its decisions are in
 [docs/dev/integration/cooking/FRUITS-DELIGHT-INTEGRATION.md](../../../docs/dev/integration/cooking/FRUITS-DELIGHT-INTEGRATION.md).
 
 **Built on `1.21.1-neoforge` and `1.20.1-forge`**, the mod's two builds for a version this mod supports
-(1.2.14 and 1.1.3). What it does:
+(1.2.14+2 and 1.1.4). What it does:
 
 - **a bottle of sea water is not a water bottle** to a recipe: no juice from it;
 - **a full cauldron of sea water takes no lemon slice and no jam**, by hand or by dispenser;

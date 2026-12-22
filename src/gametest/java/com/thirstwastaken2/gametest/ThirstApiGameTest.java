@@ -517,11 +517,16 @@ public final class ThirstApiGameTest {
         String mod = "bountifulfares:";
         TestFixtures.check(helper, Arrays.equals(defaults.drinks.get(mod + "green_tea_bottle"), new int[]{6, 4}),
                 "a tea should restore what every other mod's tea does");
+        // Renamed in 3.1.0; an older config gains the new names, an older mod keeps the old ones.
+        TestFixtures.check(helper, Arrays.equals(defaults.drinks.get(mod + "green_tea_cup"), new int[]{6, 4})
+                        && Arrays.equals(defaults.drinks.get(mod + "plum_cider_cup"), new int[]{6, 4})
+                        && Arrays.equals(defaults.foods.get(mod + "plum_compote_cup"), new int[]{3, 2}),
+                "the names from 3.1.0 should restore what the old ones do");
         TestFixtures.check(helper, Arrays.equals(defaults.drinks.get(mod + "elderberry_wine_bottle"), new int[]{3, 1}),
                 "a wine should restore what Brewin' and Chewin's do");
         TestFixtures.check(helper, Arrays.equals(defaults.foods.get(mod + "plum_compote_jar"), new int[]{3, 2}),
                 "a compote should be half a bowl, 3, 2");
-        for (String none : new String[]{"jar", "candy", "maize_bread", "pickled_beetroot", "citrus_essence"}) {
+        for (String none : new String[]{"cup", "jar", "candy", "maize_bread", "pickled_beetroot", "citrus_essence"}) {
             TestFixtures.check(helper, !defaults.foods.containsKey(mod + none) && !defaults.drinks.containsKey(mod + none),
                     mod + none + " restores no thirst and should not be listed");
         }

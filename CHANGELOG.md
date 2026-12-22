@@ -2,6 +2,15 @@
 
 All notable changes to ThirstWasTaken2 are documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- Bountiful Fares 3.1.0 and later, on Fabric and NeoForge 1.21.1: its renamed Cup keeps the grade of its
+  water again, and its teas, ciders and compotes restore thirst again.
+- Let's Do: Farm & Charm 1.1.30 and later, on Fabric and NeoForge 1.21.1: the Water Trough gives Murky
+  water to a stack of buckets too, instead of Clean.
+
 ## [1.12.0] - 2026-11-19
 
 Water moves through pipes now: the Copper Distiller and Cooking for Blockheads' Sink both work with

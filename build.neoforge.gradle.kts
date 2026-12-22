@@ -450,21 +450,17 @@ dependencies {
 
     if (farmAndCharmVersion != null) {
         compileOnly("maven.modrinth:lets-do-farm-charm:$farmAndCharmVersion") { isTransitive = false }
-        // From 1.1.28 its blocks extend Foundation's, and its kitchen sink is Foundation's, a library
-        // nested in its jar.
-        compileOnly(files(provider {
-            val jar = configurations.detachedConfiguration(
-                dependencies.create("maven.modrinth:lets-do-farm-charm:$farmAndCharmVersion")
-            ).apply { isTransitive = false }.singleFile
-            zipTree(jar).matching { include("META-INF/jars/foundation-*.jar") }.files
-        }))
+        // Its blocks extend Foundation's, and its kitchen sink is Foundation's, a mod of its own from
+        // 1.1.30 and nested in its jar before.
+        compileOnly("maven.modrinth:lets-do-foundation:${property("deps.foundation")}") { isTransitive = false }
         // Test the well, the trough, the Cooking Pot and Candlelight's kitchen sinks in runClient. The
         // gametests and runServer run without them, which is what proves the mod is unchanged when they are
         // absent. Both require Architectury API, added below. Leaving Farm & Charm out leaves Candlelight
         // out too; leaving Candlelight out keeps Farm & Charm. Off by default: its crops and world
-        // generation slow every client start. Uncomment the two lines below only to work on them.
+        // generation slow every client start. Uncomment the lines below only to work on them.
         val names = listOf("farm-and-charm", "farm_and_charm", "lets-do-farm-charm") + architecturyNames
         // runClientMod(names, "maven.modrinth:lets-do-farm-charm:$farmAndCharmVersion") { isTransitive = false }
+        // runClientMod(names, "maven.modrinth:lets-do-foundation:${property("deps.foundation")}") { isTransitive = false }
         // runClientMod(names + listOf("candlelight"),
         //     "maven.modrinth:lets-do-candlelight-farmcharm-compat:${property("deps.candlelight")}") { isTransitive = false }
         // Keeps their `-PwithoutOptional` names known while the lines above are off.
@@ -483,9 +479,10 @@ dependencies {
         // The cocktails in runClient only. Its manifest asks for nothing but Architectury, yet its items
         // implement Curios' ICurioItem, so a game without Curios fails to load. Leaving Curios out leaves
         // Beachparty out. Off by default: its world generation and Curios slow every client start.
-        // Uncomment the two lines below only to work on it.
+        // Uncomment the lines below only to work on it. From 2.1.6 it requires Foundation too.
         val names = listOf("beachparty", "lets-do-beachparty", "curios") + architecturyNames
         // runClientMod(names, "maven.modrinth:lets-do-beachparty:$beachpartyVersion") { isTransitive = false }
+        // runClientMod(names, "maven.modrinth:lets-do-foundation:${property("deps.foundation")}") { isTransitive = false }
         // runClientMod(names, "maven.modrinth:curios:${property("deps.curios")}") { isTransitive = false }
         // Keeps their `-PwithoutOptional` names known while the lines above are off.
         optionalRunMods.include(names)
@@ -493,11 +490,12 @@ dependencies {
 
     if (meadowVersion != null) {
         compileOnly("maven.modrinth:lets-do-meadow:$meadowVersion") { isTransitive = false }
-        // The wooden bucket, the wooden cauldron and the Cooking Pot in runClient only. Its Foundation is
-        // nested in its jar. Off by default: its biomes and world generation slow every client start.
-        // Uncomment the line below only to work on it.
+        // The wooden bucket, the wooden cauldron and the Cooking Pot in runClient only. It requires
+        // Foundation. Off by default: its biomes and world generation slow every client start.
+        // Uncomment the two lines below only to work on it.
         val names = listOf("meadow", "lets-do-meadow") + architecturyNames
         // runClientMod(names, "maven.modrinth:lets-do-meadow:$meadowVersion") { isTransitive = false }
+        // runClientMod(names, "maven.modrinth:lets-do-foundation:${property("deps.foundation")}") { isTransitive = false }
         // Keeps its `-PwithoutOptional` names known while the line above is off.
         optionalRunMods.include(names)
     }

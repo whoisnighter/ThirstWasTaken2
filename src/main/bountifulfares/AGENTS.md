@@ -8,18 +8,18 @@ ciders, wines and mead. Nothing it did carried our grade, so a cup scooped from 
 cauldron as Clean water. The plan and its decisions are in
 [docs/dev/integration/cooking/BOUNTIFUL-FARES-INTEGRATION.md](../../../docs/dev/integration/cooking/BOUNTIFUL-FARES-INTEGRATION.md).
 
-**Built on `1.21.1` and `1.21.1-neoforge`**, the only line the mod still updates (3.0.13). Its 1.20.x
+**Built on `1.21.1` and `1.21.1-neoforge`**, the only line the mod still updates (3.1.2). Its 1.20.x
 builds stopped in 2024 and it has none newer. Most of it is not here:
 
 | What | Where |
 |---|---|
-| The water cup is plain water, one serving, graded like the bottle, swapping with the empty cup (`jar`) | `WaterPurity.resolve`, by registry id |
+| The water cup is plain water, one serving, graded like the bottle, swapping with the empty cup (`cup`, `jar` before 3.1.0) | `WaterPurity.resolve`, by registry id |
 | An empty cup draws a graded water cup from a full cauldron | `WaterPurity.drawsFromCauldron`, asked by `WaterInteractions.transferCauldronPurity` |
 | A water cup poured into a cauldron, a hanging pot or a distiller stores its grade | unchanged core: it is a water container and a `WaterPurity.Vessel` |
 | A cup scooping a source is sampled there | **this directory**, `CupItemMixin` |
 | The Fermentation Vessel refuses sea water | **this directory**, `FermentationVesselBlockMixin` |
 | Sea water crafts no tea, nor the Sponge Cake | **this directory**, `ShapedRecipeMixin`, `ShapelessRecipeMixin` |
-| The water cup's value, the teas, ciders, wines, stews, compotes and fruit | ids in `config/itemvalues/OtherModItemValues`, `bountifulFaresDrinks` and `bountifulFaresFoods` |
+| The water cup's value, the teas, ciders, wines, stews, compotes and fruit | ids in `config/itemvalues/OtherModItemValues`, `bountifulFaresDrinks` and `bountifulFaresFoods`; 3.1.0 renamed the teas, ciders and compotes to `_cup`, and both names are listed |
 
 ```
 bountifulfares/java/com/thirstwastaken2/bountifulfares/

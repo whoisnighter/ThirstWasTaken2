@@ -34,8 +34,18 @@ abstract class WaterTroughMixin {
         if (StandingWater.isSaltyBucket(stack)) cir.setReturnValue(ItemInteractionResult.CONSUME);
     }
 
-    // Both branches hand their result through setItemInHand: the empty bucket after pouring, which is no
-    // water container and is left alone, and the water bucket drawn.
+    // From 1.1.30 the drawn bucket goes through createFilledResult, which puts it straight in the inventory
+    // when it came off a stack (or in creative) and leaves the empty buckets in the hand, so it is graded
+    // on the way in.
+    @ModifyArg(method = "useItemOn", require = 0, at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/item/ItemUtils;createFilledResult(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/ItemStack;"),
+            index = 2)
+    private ItemStack thirst$standingWaterFromStack(ItemStack drawn) {
+        return StandingWater.standing(drawn);
+    }
+
+    // Up to 1.1.29 both branches hand their result through setItemInHand alone: the empty bucket after
+    // pouring, which is no water container and is left alone, and the water bucket drawn.
     @ModifyArg(method = "useItemOn", require = 0, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/entity/player/Player;setItemInHand(Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;)V"),
             index = 1)

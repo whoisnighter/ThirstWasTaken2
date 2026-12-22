@@ -7,7 +7,7 @@ restore thirst.
 
 ::: warning Supported versions
 Everything on this page works on NeoForge, Minecraft 1.21.1, with
-![](https://cdn.modrinth.com/data/Ohy0TgO2/4e25b7b5de37ad03845970ec8ef72f5c0b8e4617_96.webp){.mod-icon} [Youkais' Feasts](https://modrinth.com/mod/gensokyo-delight-youkais-feasts) 1.1.2, and on Forge, Minecraft 1.20.1, with
+![](https://cdn.modrinth.com/data/Ohy0TgO2/4e25b7b5de37ad03845970ec8ef72f5c0b8e4617_96.webp){.mod-icon} [Youkais' Feasts](https://modrinth.com/mod/gensokyo-delight-youkais-feasts) 1.1.3, and on Forge, Minecraft 1.20.1, with
 0.5.2. The mod has no Fabric build and no build for a newer Minecraft version.
 :::
 

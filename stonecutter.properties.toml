@@ -182,6 +182,10 @@ deps.brewin_and_chewin = "O3PobqCR"
 deps.farm_and_charm = "Si1XB1sv"
 # 2.1.17, the Fabric upload.
 deps.candlelight = "1Jci8MUt"
+# Foundation, the library Farm & Charm, Candlelight, Beachparty and Meadow require, a mod of its own since
+# Farm & Charm 1.1.30. The kitchen sink is its class, so it is compiled against.
+# 1.1.2-fabric, the Fabric upload.
+deps.foundation = "Aq46Xr9J"
 # Let's Do: HerbalBrews, whose Tea Kettle takes no sea water and whose placed Jug is drunk as its teas,
 # and Let's Do: Beachparty, whose placed cocktails are sipped. Same versions story as Farm & Charm: both
 # 1.21.1 nodes, and only they. See docs/dev/integration/lets-do/.
@@ -190,7 +194,7 @@ deps.herbalbrews = "43g8sVYA"
 # 2.1.7, the Fabric upload.
 deps.beachparty = "U9SUH5a3"
 # Let's Do: Meadow, whose wooden bucket, wooden cauldron and Cooking Pot hold water. Same versions
-# story as Farm & Charm: both 1.21.1 nodes, and only they. Its Foundation is nested in its jar. See
+# story as Farm & Charm: both 1.21.1 nodes, and only they. It requires Foundation, above. See
 # src/main/meadow/AGENTS.md.
 # 1.4.13, the Fabric upload.
 deps.meadow = "gMXSGm0f"
@@ -298,6 +302,9 @@ deps.brewin_and_chewin = "MbcR48Ou"
 deps.farm_and_charm = "QP6C55fF"
 # 2.1.17, the NeoForge upload.
 deps.candlelight = "QRGqhTOF"
+# Foundation, which they require; see the Fabric table.
+# 1.1.2-neoforge, the NeoForge upload.
+deps.foundation = "WvZUjGxH"
 # HerbalBrews and Beachparty, the same integrations the Fabric table builds; see there.
 # 1.1.4, the NeoForge upload.
 deps.herbalbrews = "kGYbyn9P"

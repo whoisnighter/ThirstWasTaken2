@@ -65,9 +65,10 @@ cookingforblockheads/resources/
 ## How it works
 
 - **Graded by what changed, not by where it came from.** Water leaves the Sink by different routes on
-  different versions: a bottle the Sink builds itself, a bucket through Balm's `useFluidTank` hook (1.20.1
-  to 26.2) or through its own `FluidInteractions` (26.3), and on the versions with the Balm hook the mod's
-  own waterskins and bowls through the loader's fluid API, which grades ungraded water `defaultQuality`.
+  different versions: a bottle the Sink builds itself, a bucket through Balm's `useFluidTank` hook (up to
+  the builds of November 2026) or its own `FluidBucketInteraction` (since) and `FluidInteractions` (26.3), and through
+  the Balm hook the mod's own waterskins and bowls too, by the loader's fluid API, which grades ungraded water
+  `defaultQuality`.
   Hooking each would mean a mixin per route and version, some of them in Balm. Instead the HEAD injector
   copies the player's inventory (41 stacks, once per click, server only), and the RETURN injector
   compares every slot: a water container new in a slot is stamped with the grade the Sink gives (Murky

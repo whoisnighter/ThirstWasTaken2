@@ -657,19 +657,18 @@ dependencies {
     if (farmAndCharm != null) {
         // Mixed into, so it has to be a remapped mod rather than a plain library, as Brewin' and Chewin' is.
         "modCompileOnly"("maven.modrinth:lets-do-farm-charm:$farmAndCharm") { isTransitive = false }
-        // From 1.1.28 its blocks extend Foundation's, and its kitchen sink is Foundation's, a library
-        // nested in its jar; mixed into as well, so remapped.
-        "modCompileOnly"(files(nestedMods("lets-do-farm-charm", farmAndCharm).filter { it.name.startsWith("foundation") }))
+        // Its blocks extend Foundation's, and its kitchen sink is Foundation's, a mod of its own from
+        // 1.1.30 and nested in its jar before; mixed into as well, so remapped.
+        "modCompileOnly"("maven.modrinth:lets-do-foundation:${property("deps.foundation")}") { isTransitive = false }
         // Test the well, the trough, the Cooking Pot and Candlelight's kitchen sinks in runClient. The
         // gametests and runServer run without them, which is what proves the mod is unchanged when they are
         // absent. Both require Architectury API, added below. Leaving Farm & Charm out leaves Candlelight
-        // out too; leaving Candlelight out keeps Farm & Charm. Both ask for Foundation, nested in Farm &
-        // Charm's jar, which Loom leaves packed, so it is unpacked onto runClient as Meadow's is; without
-        // it Fabric Loader stops at launch. Off by default: its crops and world generation slow every
+        // out too; leaving Candlelight out keeps Farm & Charm. Both require
+        // Foundation, on its own line. Off by default: its crops and world generation slow every
         // client start. Uncomment the runClientMod lines below only to work on them.
         val names = listOf("farm-and-charm", "farm_and_charm", "lets-do-farm-charm") + architecturyNames
         // runClientMod(names, "maven.modrinth:lets-do-farm-charm:$farmAndCharm")
-        // runClientMod(names, files(nestedMods("lets-do-farm-charm", farmAndCharm)))
+        // runClientMod(names, "maven.modrinth:lets-do-foundation:${property("deps.foundation")}")
         // runClientMod(names + listOf("candlelight"),
         //     "maven.modrinth:lets-do-candlelight-farmcharm-compat:${property("deps.candlelight")}")
         // Keeps their `-PwithoutOptional` names known while the lines above are off.
@@ -688,11 +687,13 @@ dependencies {
         // but Architectury, yet its client entrypoint names Trinkets' renderer unconditionally, so a
         // client without Trinkets fails to start. Trinkets nests its Cardinal Components, which Loom
         // leaves packed. Leaving Trinkets out leaves Beachparty out. Off by default: its world generation
-        // and Trinkets slow every client start. Uncomment the three lines below only to work on it.
+        // and Trinkets slow every client start. Uncomment the four lines below only to work on it. From
+        // 2.1.6 it requires Foundation too.
         val trinkets = property("deps.trinkets").toString()
         val names = listOf("beachparty", "lets-do-beachparty", "trinkets") + architecturyNames
         "modCompileOnly"("maven.modrinth:lets-do-beachparty:$beachparty") { isTransitive = false }
         // runClientMod(names, "maven.modrinth:lets-do-beachparty:$beachparty")
+        // runClientMod(names, "maven.modrinth:lets-do-foundation:${property("deps.foundation")}")
         // runClientMod(names, "maven.modrinth:trinkets:$trinkets")
         // runClientMod(names, files(nestedMods("trinkets", trinkets)))
         // Keeps their `-PwithoutOptional` names known while the lines above are off.
@@ -702,14 +703,12 @@ dependencies {
     if (meadow != null) {
         // Mixed into, like Farm & Charm. Nothing here names a Foundation class, so Foundation is not on the
         // compile classpath. The wooden bucket, the wooden cauldron and the Cooking Pot in runClient only;
-        // its manifest also asks for Cloth Config, which is there already, and for Foundation, nested in
-        // its jar, which Loom leaves packed, so it is unpacked onto runClient as Brewin' and Chewin's
-        // libraries are. Off by default: its biomes and world generation slow every client start.
+        // its manifest also asks for Cloth Config, which is there already, and for Foundation. Off by default: its biomes and world generation slow every client start.
         // Uncomment the two lines below only to work on it.
         val names = listOf("meadow", "lets-do-meadow") + architecturyNames
         "modCompileOnly"("maven.modrinth:lets-do-meadow:$meadow") { isTransitive = false }
         // runClientMod(names, "maven.modrinth:lets-do-meadow:$meadow")
-        // runClientMod(names, files(nestedMods("lets-do-meadow", meadow)))
+        // runClientMod(names, "maven.modrinth:lets-do-foundation:${property("deps.foundation")}")
         // Keeps its `-PwithoutOptional` names known while the line above is off.
         optionalRunMods.include(names)
     }

@@ -6,7 +6,7 @@ any other; placed, one glass is sipped three times. The plan and its decision ar
 [docs/dev/integration/lets-do/BEACHPARTY-INTEGRATION.md](../../../docs/dev/integration/lets-do/BEACHPARTY-INTEGRATION.md).
 
 **Built on `1.21.1` and `1.21.1-neoforge`**, the mod's only builds for a version this mod supports
-(2.1.5). Its 1.20.1 line is no longer updated and is not built against. What it does:
+(2.1.7). Its 1.20.1 line is no longer updated and is not built against. What it does:
 
 - **Placed cocktail**: each of the three sips restores a third of what the glass restores drunk from
   the hand, rounded, at least one point of thirst.

@@ -8,7 +8,7 @@ stews restore thirst, and sea water can't be fermented or brewed into tea.
 ::: warning Supported versions
 Fabric and NeoForge on Minecraft 1.21.1, with
 ![](https://cdn.modrinth.com/data/YgrSDjlb/f4e10611dcc1791138225224fa444f5a8ef4348f_96.webp){.mod-icon} [Bountiful Fares](https://modrinth.com/mod/bountiful-fares)
-3.0.13, which needs NexusLib. Its older versions for 1.20 are no longer updated and are not supported.
+3.1.2, which needs NexusLib. Its older versions for 1.20 are no longer updated and are not supported.
 :::
 
 ## The Cup

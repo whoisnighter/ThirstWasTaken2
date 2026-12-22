@@ -29,17 +29,17 @@
 {"id": "plains", "command": "server.command", "args": {"command": "fillbiome -24 192 -8 8 207 7 minecraft:plains"}}
 
 // Every id ThirstConfig lists for the mod exists, and the cup: /give refuses an unknown item.
-{"id": "id_jar", "command": "server.command", "args": {"command": "give @p bountifulfares:jar"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
+{"id": "id_cup", "command": "server.command", "args": {"command": "give @p bountifulfares:cup"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
 {"id": "id_water_cup", "command": "server.command", "args": {"command": "give @p bountifulfares:water_cup"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
-{"id": "id_green_tea_bottle", "command": "server.command", "args": {"command": "give @p bountifulfares:green_tea_bottle"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
-{"id": "id_black_tea_bottle", "command": "server.command", "args": {"command": "give @p bountifulfares:black_tea_bottle"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
-{"id": "id_chamomile_tea_bottle", "command": "server.command", "args": {"command": "give @p bountifulfares:chamomile_tea_bottle"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
-{"id": "id_honeysuckle_tea_bottle", "command": "server.command", "args": {"command": "give @p bountifulfares:honeysuckle_tea_bottle"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
-{"id": "id_bellflower_tea_bottle", "command": "server.command", "args": {"command": "give @p bountifulfares:bellflower_tea_bottle"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
-{"id": "id_torchflower_tea_bottle", "command": "server.command", "args": {"command": "give @p bountifulfares:torchflower_tea_bottle"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
-{"id": "id_apple_cider_jar", "command": "server.command", "args": {"command": "give @p bountifulfares:apple_cider_jar"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
-{"id": "id_hoary_cider_jar", "command": "server.command", "args": {"command": "give @p bountifulfares:hoary_cider_jar"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
-{"id": "id_plum_cider_jar", "command": "server.command", "args": {"command": "give @p bountifulfares:plum_cider_jar"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
+{"id": "id_green_tea_cup", "command": "server.command", "args": {"command": "give @p bountifulfares:green_tea_cup"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
+{"id": "id_black_tea_cup", "command": "server.command", "args": {"command": "give @p bountifulfares:black_tea_cup"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
+{"id": "id_chamomile_tea_cup", "command": "server.command", "args": {"command": "give @p bountifulfares:chamomile_tea_cup"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
+{"id": "id_honeysuckle_tea_cup", "command": "server.command", "args": {"command": "give @p bountifulfares:honeysuckle_tea_cup"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
+{"id": "id_bellflower_tea_cup", "command": "server.command", "args": {"command": "give @p bountifulfares:bellflower_tea_cup"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
+{"id": "id_torchflower_tea_cup", "command": "server.command", "args": {"command": "give @p bountifulfares:torchflower_tea_cup"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
+{"id": "id_apple_cider_cup", "command": "server.command", "args": {"command": "give @p bountifulfares:apple_cider_cup"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
+{"id": "id_hoary_cider_cup", "command": "server.command", "args": {"command": "give @p bountifulfares:hoary_cider_cup"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
+{"id": "id_plum_cider_cup", "command": "server.command", "args": {"command": "give @p bountifulfares:plum_cider_cup"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
 {"id": "id_mead_bottle", "command": "server.command", "args": {"command": "give @p bountifulfares:mead_bottle"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
 {"id": "id_elderberry_wine_bottle", "command": "server.command", "args": {"command": "give @p bountifulfares:elderberry_wine_bottle"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
 {"id": "id_lapisberry_wine_bottle", "command": "server.command", "args": {"command": "give @p bountifulfares:lapisberry_wine_bottle"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
@@ -58,11 +58,11 @@
 {"id": "id_mire_medley", "command": "server.command", "args": {"command": "give @p bountifulfares:mire_medley"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
 {"id": "id_tropical_medley", "command": "server.command", "args": {"command": "give @p bountifulfares:tropical_medley"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
 {"id": "id_sea_salad", "command": "server.command", "args": {"command": "give @p bountifulfares:sea_salad"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
-{"id": "id_apple_compote_jar", "command": "server.command", "args": {"command": "give @p bountifulfares:apple_compote_jar"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
-{"id": "id_hoary_compote_jar", "command": "server.command", "args": {"command": "give @p bountifulfares:hoary_compote_jar"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
-{"id": "id_lemon_compote_jar", "command": "server.command", "args": {"command": "give @p bountifulfares:lemon_compote_jar"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
-{"id": "id_orange_compote_jar", "command": "server.command", "args": {"command": "give @p bountifulfares:orange_compote_jar"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
-{"id": "id_plum_compote_jar", "command": "server.command", "args": {"command": "give @p bountifulfares:plum_compote_jar"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
+{"id": "id_apple_compote_cup", "command": "server.command", "args": {"command": "give @p bountifulfares:apple_compote_cup"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
+{"id": "id_hoary_compote_cup", "command": "server.command", "args": {"command": "give @p bountifulfares:hoary_compote_cup"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
+{"id": "id_lemon_compote_cup", "command": "server.command", "args": {"command": "give @p bountifulfares:lemon_compote_cup"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
+{"id": "id_orange_compote_cup", "command": "server.command", "args": {"command": "give @p bountifulfares:orange_compote_cup"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
+{"id": "id_plum_compote_cup", "command": "server.command", "args": {"command": "give @p bountifulfares:plum_compote_cup"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
 {"id": "id_orange", "command": "server.command", "args": {"command": "give @p bountifulfares:orange"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
 {"id": "id_lemon", "command": "server.command", "args": {"command": "give @p bountifulfares:lemon"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
 {"id": "id_plum", "command": "server.command", "args": {"command": "give @p bountifulfares:plum"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Gave 1"}]}
@@ -80,7 +80,7 @@
 {"id": "oceanBiome", "command": "server.command", "args": {"command": "fillbiome -24 192 -8 -13 207 7 minecraft:ocean"}}
 {"id": "oceanPool", "command": "server.command", "args": {"command": "fill -19 199 -1 -19 199 1 minecraft:water"}}
 {"id": "clearS", "command": "server.command", "args": {"command": "clear @p"}}
-{"id": "cupS", "command": "server.command", "args": {"command": "item replace entity @p weapon.mainhand with bountifulfares:jar"}}
+{"id": "cupS", "command": "server.command", "args": {"command": "item replace entity @p weapon.mainhand with bountifulfares:cup"}}
 {"id": "standS", "command": "server.command", "args": {"command": "tp @p -2.5 200 -2.5 0 45"}}
 {"id": "settleS", "command": "wait", "args": {"ticks": 20}}
 {"id": "scoopS", "command": "client.hold", "args": {"keys": ["use"], "ticks": 3}}
@@ -88,7 +88,7 @@
 {"id": "itemS", "command": "server.command", "args": {"command": "data get entity @p SelectedItem"}}
 {"id": "swampDirty", "command": "server.command", "args": {"command": "execute if items entity @p weapon.mainhand bountifulfares:water_cup[thirstwastaken2:water_purity=0]"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Test passed"}]}
 {"id": "clearO", "command": "server.command", "args": {"command": "clear @p"}}
-{"id": "cupO", "command": "server.command", "args": {"command": "item replace entity @p weapon.mainhand with bountifulfares:jar"}}
+{"id": "cupO", "command": "server.command", "args": {"command": "item replace entity @p weapon.mainhand with bountifulfares:cup"}}
 {"id": "standO", "command": "server.command", "args": {"command": "tp @p -18.5 200 -2.5 0 45"}}
 {"id": "settleO", "command": "wait", "args": {"ticks": 20}}
 {"id": "scoopO", "command": "client.hold", "args": {"keys": ["use"], "ticks": 3}}
@@ -109,12 +109,12 @@
 {"id": "pourUsed", "command": "wait", "args": {"ticks": 10}}
 {"id": "pourBlock", "command": "server.command", "args": {"command": "data get block 0 200 2"}}
 {"id": "pourSalty", "command": "server.command", "args": {"command": "execute if block 0 200 2 minecraft:water_cauldron[purity=5]"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Test passed"}]}
-{"id": "pourCupBack", "command": "server.command", "args": {"command": "execute if items entity @p weapon.mainhand bountifulfares:jar"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Test passed"}]}
+{"id": "pourCupBack", "command": "server.command", "args": {"command": "execute if items entity @p weapon.mainhand bountifulfares:cup"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Test passed"}]}
 
 // A cup drawn from a full Dirty cauldron comes out Dirty, and the cauldron loses one level.
 {"id": "dirtyCauldron", "command": "server.command", "args": {"command": "setblock 0 200 2 minecraft:water_cauldron[level=3,purity=1]"}}
 {"id": "drawClear", "command": "server.command", "args": {"command": "clear @p"}}
-{"id": "drawGive", "command": "server.command", "args": {"command": "item replace entity @p weapon.mainhand with bountifulfares:jar"}}
+{"id": "drawGive", "command": "server.command", "args": {"command": "item replace entity @p weapon.mainhand with bountifulfares:cup"}}
 {"id": "drawStand", "command": "server.command", "args": {"command": "tp @p 0.5 200 0.5 0 30"}}
 {"id": "drawSettle", "command": "wait", "args": {"ticks": 10}}
 {"id": "drawUse", "command": "client.hold", "args": {"keys": ["use"], "ticks": 3}}
@@ -135,7 +135,7 @@
 {"id": "potPourUsed", "command": "wait", "args": {"ticks": 10}}
 {"id": "potPourBlock", "command": "server.command", "args": {"command": "data get block 0 200 2"}}
 {"id": "potPoured", "command": "server.command", "args": {"command": "execute if block 0 200 2 thirstwastaken2:copper_hanging_pot[level=1,purity=1]"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Test passed"}]}
-{"id": "potPourCupBack", "command": "server.command", "args": {"command": "execute if items entity @p weapon.mainhand bountifulfares:jar"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Test passed"}]}
+{"id": "potPourCupBack", "command": "server.command", "args": {"command": "execute if items entity @p weapon.mainhand bountifulfares:cup"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Test passed"}]}
 {"id": "potDrawUse", "command": "client.hold", "args": {"keys": ["use"], "ticks": 3}}
 {"id": "potDrawUsed", "command": "wait", "args": {"ticks": 10}}
 {"id": "potDrawItem", "command": "server.command", "args": {"command": "data get entity @p SelectedItem"}}
@@ -170,14 +170,14 @@
 {"id": "fresh_tea_slot7", "command": "server.command", "args": {"command": "item replace block 0 200 4 container.7 with bountifulfares:water_cup[thirstwastaken2:water_purity=0,thirstwastaken2:water_salty=false] 1"}}
 {"id": "fresh_tea_fire", "command": "server.command", "args": {"command": "setblock 0 201 4 minecraft:redstone_block"}}
 {"id": "fresh_tea_wait", "command": "wait", "args": {"ticks": 20}}
-{"id": "fresh_tea_result", "command": "server.command", "args": {"command": "execute if items block 0 200 3 container.* bountifulfares:green_tea_bottle"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Test passed"}]}
+{"id": "fresh_tea_result", "command": "server.command", "args": {"command": "execute if items block 0 200 3 container.* bountifulfares:green_tea_cup"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Test passed"}]}
 {"id": "sea_tea_crafter", "command": "server.command", "args": {"command": "setblock 2 200 4 minecraft:crafter[orientation=north_up]"}}
 {"id": "sea_tea_chest", "command": "server.command", "args": {"command": "setblock 2 200 3 minecraft:chest[facing=south]"}}
 {"id": "sea_tea_slot4", "command": "server.command", "args": {"command": "item replace block 2 200 4 container.4 with bountifulfares:tea_leaves 1"}}
 {"id": "sea_tea_slot7", "command": "server.command", "args": {"command": "item replace block 2 200 4 container.7 with bountifulfares:water_cup[thirstwastaken2:water_salty=true] 1"}}
 {"id": "sea_tea_fire", "command": "server.command", "args": {"command": "setblock 2 201 4 minecraft:redstone_block"}}
 {"id": "sea_tea_wait", "command": "wait", "args": {"ticks": 20}}
-{"id": "sea_tea_result", "command": "server.command", "args": {"command": "execute if items block 2 200 3 container.* bountifulfares:green_tea_bottle"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Test failed"}]}
+{"id": "sea_tea_result", "command": "server.command", "args": {"command": "execute if items block 2 200 3 container.* bountifulfares:green_tea_cup"}, "checks": [{"left": "result.messages.0", "op": "contains", "value": "Test failed"}]}
 {"id": "craftGone", "command": "server.command", "args": {"command": "fill -1 200 3 3 201 4 minecraft:air"}}
 
 // Drinking, from thirst 4 and quenched 0: a Pure water cup is plain water, 6 and 4 with no cut, and green
@@ -192,7 +192,7 @@
 {"id": "drink_water_state", "command": "client.state", "expect": {"result.thirst": 10, "result.quenched": 4}}
 {"id": "drink_tea_clear", "command": "server.command", "args": {"command": "clear @p"}}
 {"id": "drink_tea_set", "command": "server.command", "args": {"command": "thirst set @p 4 0"}}
-{"id": "drink_tea_give", "command": "server.command", "args": {"command": "item replace entity @p weapon.mainhand with bountifulfares:green_tea_bottle"}}
+{"id": "drink_tea_give", "command": "server.command", "args": {"command": "item replace entity @p weapon.mainhand with bountifulfares:green_tea_cup"}}
 {"id": "drink_tea_settle", "command": "wait", "args": {"ticks": 10}}
 {"id": "drink_tea_tooltip", "command": "client.tooltip", "args": {"slot": "mainhand"}}
 {"id": "drink_tea_use", "command": "client.hold", "args": {"keys": ["use"], "ticks": 45}}

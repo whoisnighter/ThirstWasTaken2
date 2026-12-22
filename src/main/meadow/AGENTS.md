@@ -6,7 +6,7 @@ water. None of them carried our grade. The plan and its decisions are
 [docs/dev/integration/lets-do/MEADOW-INTEGRATION.md](../../../docs/dev/integration/lets-do/MEADOW-INTEGRATION.md).
 
 **Built on `1.21.1` and `1.21.1-neoforge`**, the mod's only builds for a version this mod supports
-(1.4.10). Its 1.20.1 line is no longer updated and is not built against. What it does:
+(1.4.13). Its 1.20.1 line is no longer updated and is not built against. What it does:
 
 | What | Where |
 |---|---|

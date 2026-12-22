@@ -5,7 +5,7 @@ cocktail placed on a table.
 
 ::: warning Supported versions
 Fabric and NeoForge, Minecraft 1.21.1, with ![](https://cdn.modrinth.com/data/GyKzAh3l/41b9b45c365ecd55aced04bcd22af93878f766a0_96.webp){.mod-icon} [Let's Do: Beachparty](https://modrinth.com/mod/lets-do-beachparty)
-2.1.5, which needs Architectury API, and Trinkets on Fabric or Curios API on NeoForge. Its 1.20.1
+2.1.7, which needs Architectury API and Foundation, and Trinkets on Fabric or Curios API on NeoForge. Its 1.20.1
 version is no longer updated and is not supported.
 :::
 
