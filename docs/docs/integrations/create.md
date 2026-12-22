@@ -4,7 +4,7 @@ With Create installed, the mod adds the Sand Filter, and water keeps its grade t
 pipes, pumps, Spouts and drains.
 
 ::: warning Supported versions
-- Fabric, Minecraft 26.2 and 26.1.2: ![](https://cdn.modrinth.com/data/dKvj0eNn/a1e1ad6f018c3a47cb300edbf0ebebce894bfd45_96.webp){.mod-icon} [Create Fly](https://modrinth.com/mod/create-fly).
+- Fabric, Minecraft 26.2 and 26.1.2: ![](https://cdn.modrinth.com/data/dKvj0eNn/64c34f8fa0f260fd73e62722f96a3cacfdb278bd_96.webp){.mod-icon} [Create Fly](https://modrinth.com/mod/create-fly).
 - NeoForge, Minecraft 1.21.1: ![](https://cdn.modrinth.com/data/LNytGWDc/61d716699bcf1ec42ed4926a9e1c7311be6087e2_96.webp){.mod-icon} [Create](https://modrinth.com/mod/create) 6.0.10.
   - Optional: ![](https://cdn.modrinth.com/data/CuAT8bVS/6c7f64edd8244c250a35a1b2cc241fd2d01f0a7d_96.webp){.mod-icon} [Create Pipes n Physics](https://modrinth.com/mod/create-pipes-n-physics) 3.2.1, see [below](#create-pipes-n-physics).
 - Forge, Minecraft 1.20.1: ![](https://cdn.modrinth.com/data/LNytGWDc/61d716699bcf1ec42ed4926a9e1c7311be6087e2_96.webp){.mod-icon} [Create](https://modrinth.com/mod/create) 6.0.8.

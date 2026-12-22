@@ -83,7 +83,7 @@ export const INTEGRATIONS: Mod[] = [
   },
   {
     name: 'Bountiful Fares',
-    icon: 'https://cdn.modrinth.com/data/YgrSDjlb/f4e10611dcc1791138225224fa444f5a8ef4348f_96.webp',
+    icon: 'https://cdn.modrinth.com/data/YgrSDjlb/4f4e24212c5e5dc7fd798bc3fa8ef8579dbdb5d5_96.webp',
     link: '/docs/integrations/bountiful-fares'
   },
   {
@@ -126,7 +126,7 @@ export const DELIGHT_ADDONS: Mod[] = [
   ['Fruits Delight', 'g6sbyCTu/4ecc5d554f260b876d21c427aa6c2bdf4457fd5c.png', 'fruits-delight'],
   ["Youkais' Feasts", 'Ohy0TgO2/4e25b7b5de37ad03845970ec8ef72f5c0b8e4617_96.webp', 'youkais-feasts'],
   ["Miner's Delight", 'qMxbM4BQ/0d6f967d3ad184dd296c62a9891e2b2b7d45f61d.png', 'miners-delight'],
-  ['Hearth and Harvest', '8EEEXOzj/e5d9aa8bd6bf5dcbd674f08b92957d4b001229e3.png', 'hearth-and-harvest'],
+  ['Hearth and Harvest', '8EEEXOzj/32ad1244471cbf794f6229476bc80c612bb9bd54.png', 'hearth-and-harvest'],
   ["Ocean's Delight", 'DGiq4ZSW/949ba66d6fffb5a984fbb70e3ef4a51f15be3191.png', 'oceans-delight'],
   ['Expanded Delight', 'e9V6wFcR/4cbbace573b20628290929948a77c74d95ed7a70.png', 'expanded-delight'],
   ['Rustic Delight', 'foa4fGIH/eecc99e281522f2291081c48176f0faa84c107bc.png', 'rustic-delight'],
