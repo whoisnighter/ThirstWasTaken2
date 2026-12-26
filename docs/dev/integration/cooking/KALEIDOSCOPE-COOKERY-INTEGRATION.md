@@ -24,14 +24,14 @@ NeoForge release.
 
 | Node | Mod | Version | Modrinth id | Teapot | Dripstone into teapot |
 |---|---|---|---|---|---|
-| `1.21.1-neoforge` | official | `1.7.0-neoforge+mc1.21.1` (published 2026-09-22, same targets as 1.5.0) | `COtTVhOl` | yes | yes |
-| `1.21.1` | Refabricated | `1.7.0.4-fabric+mc1.21.1` | `Rfu70BsI` | yes | yes |
-| `1.20.1-forge` | official | `1.7.0-forge+mc1.20.1` | `Jtm73Mqn` | yes | yes |
-| `1.20.1` | Refabricated | `1.7.0.3-fabric+mc1.20.1` | `4XX59RrU` | yes | yes |
+| `1.21.1-neoforge` | official | `1.8.0-neoforge+mc1.21.1` (published 2026-09-22, same targets as 1.5.0) | `pTm5tO2z` | yes | yes |
+| `1.21.1` | Refabricated | `1.8.0.1-fabric+mc1.21.1` | `eRVxYukz` | yes | yes |
+| `1.20.1-forge` | official | `1.8.0-forge+mc1.20.1` | `BecN5KQL` | yes | yes |
+| `1.20.1` | Refabricated | `1.8.0.1-fabric+mc1.20.1` | `ukZs4mi0` | yes | yes |
 | `1.21.11` | Refabricated | `1.3.0.10-fabric+mc1.21.11`, hotfixes only from 1.3.0.10 on ("no longer update future contents") | `T5QYqq9P` | yes | no |
-| `26.1.x` | Refabricated | `1.7.0.4-fabric+mc26.1.2` | `j0s2KgUF` | yes | no |
-| `26.2.x` | Refabricated | `1.7.0.4-fabric+mc26.2` | `O3DrbQOx` | yes | no |
-| `26.3.x` | Refabricated | `1.7.0.4-fabric+mc26.3` | `8FUSRWSK` | yes | no |
+| `26.1.x` | Refabricated | `1.8.0.1-fabric+mc26.1.2` | `VuRxG1E6` | yes | no |
+| `26.2.x` | Refabricated | `1.8.0.1-fabric+mc26.2` | `3pt8Sr4x` | yes | no |
+| `26.3.x` | Refabricated | `1.8.0.1-fabric+mc26.3` | `93MeTJkM` | yes | no |
 | `26.x-neoforge` | none | — | — | — | — |
 
 The official mod has no NeoForge build past 1.21.1, so the NeoForge nodes past 1.21.1 get nothing.
@@ -132,8 +132,8 @@ of different Minecraft versions share one version number). Nothing in the other 
 # [fabric."26.3.x"]
 # Kaleidoscope Cookery Refabricated, the unofficial Fabric port with the official team's permission:
 # the official Fabric build stopped at 1.0.1. See docs/dev/integration/cooking/KALEIDOSCOPE-COOKERY-INTEGRATION.md.
-# 1.7.0.4-fabric+mc26.3, the Fabric upload.
-deps.kaleidoscope_cookery = "8FUSRWSK"
+# 1.8.0.1-fabric+mc26.3, the Fabric upload.
+deps.kaleidoscope_cookery = "93MeTJkM"
 ```
 
 Add to `MODRINTH_DEPS` in `../../../../.github/scripts/update_mc_deps.py`, with `by_id=True`, **under two project
